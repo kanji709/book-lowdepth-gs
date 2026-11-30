@@ -12,7 +12,11 @@ P = d.paragraphs
 a = sys.argv[1:]
 for i in range(0, len(a), 3):
     n, old, new = int(a[i]), a[i + 1], a[i + 2]
-    for r in P[n].runs:
+    from docx.text.run import Run
+    from docx.oxml.ns import qn
+    runs = [Run(e, P[n]) for e in P[n]._p.iter(qn("w:r"))
+            if not any(a.tag == qn("w:del") for a in e.iterancestors())]
+    for r in runs:
         if old in r.text:
             r.text = r.text.replace(old, new)
             print("ok", n)

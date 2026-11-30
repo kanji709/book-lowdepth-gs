@@ -6,6 +6,8 @@ LOCK="/tmp/book-revision.lock"
 CLAUDE="$HOME/.local/bin/claude"
 export PATH="$R/.venv/bin:$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 exec >>"$LOG" 2>&1
+# long-lived token from `claude setup-token` (file contains: export CLAUDE_CODE_OAUTH_TOKEN=...)
+[ -f "$HOME/.book-revision-token" ] && . "$HOME/.book-revision-token"
 echo "== start $(date)"
 [ -x "$CLAUDE" ] || { echo "claude CLI not installed at $CLAUDE"; exit 1; }
 mkdir "$LOCK" 2>/dev/null || { echo "another run is active; skipping"; exit 0; }

@@ -39,12 +39,28 @@ def save(doc, path):
     os.remove(path)
 
 
+def ptext(p):
+    """含修订插入(w:ins)的文字，不含修订删除(w:del)；插入内容用 ⟦ ⟧ 标出。"""
+    out = []
+    for el in p._p.iter(qn("w:t"), qn("w:tab"), qn("w:br")):
+        if el.tag != qn("w:t"):
+            out.append("\t" if el.tag == qn("w:tab") else "\n")
+            continue
+        anc = [a.tag for a in el.iterancestors()]
+        if qn("w:del") in anc:
+            continue
+        out.append(("⟦%s⟧" % el.text) if qn("w:ins") in anc and el.text else (el.text or ""))
+    return "".join(out)
+
+
 def show(i, p):
     style = p.style.name if p.style is not None else ""
-    print(f"[{i}] ({style}) {p.text}")
+    print(f"[{i}] ({style}) {ptext(p)}")
 
 
 def check_safe(p, i):
+    if any(True for _ in p._p.iter(qn("w:ins"), qn("w:del"))):
+        sys.exit(f"段 {i} 含修订标记(w:ins/w:del)，set/delete 会破坏修订；请用 tools/rep.py 做 run 级替换。")
     bad = [t.split("}")[1] for t in UNSAFE if any(True for _ in p._p.iter(t))]
     if bad:
         sys.exit(f"段 {i} 含 {','.join(bad)}，拒绝整段替换；请手工只改相关 run。")
@@ -67,7 +83,7 @@ def main(a):
             rx = re.compile(a[1])
             ctx = int(a[2]) if len(a) > 2 else 0
             for i, p in enumerate(ps):
-                if rx.search(p.text):
+                if rx.search(ptext(p)):
                     for j in range(max(0, i - ctx), min(len(ps), i + ctx + 1)):
                         show(j, ps[j])
                     if ctx:
