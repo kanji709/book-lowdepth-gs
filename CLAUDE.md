@@ -11,10 +11,13 @@
 - `模拟案例_SimGBS/`：书中模拟案例的代码与 `results.json`，用来核对书中数字。
 
 ## 编辑方法
-1. `python3 tools/docx_dir.py pack manuscript/ /tmp/work.docx`
-2. 用 python-docx（`pip install python-docx`）或 lxml 编辑 `/tmp/work.docx`。只改需要改的段落/run，保留原有样式、编号、图片、表格、脚注、域代码。不得用纯文本重建整份文档。
-3. `python3 tools/docx_dir.py unpack /tmp/work.docx manuscript/`
-4. 自检：打包后能被 python-docx 正常打开；段落数变化在预期内；`git diff --stat` 中 `manuscript/word/media/` 没有意外改动。
+- **不要直接读 `manuscript/word/document.xml`**（4MB，大部分是格式标签，极费 token）。先 `pip install python-docx`，再用 `tools/paras.py`：
+  - `python3 tools/paras.py grep '正则' [上下文段数]`：用评审意见里的引文原句定位段落（评审的 [n] 段号与本工具段号不同）。
+  - `python3 tools/paras.py dump 起 止`：看一段范围；`tables` 列出表格。
+  - `set 段号 新文字` / `insert_after 段号 文字 [样式名]` / `delete 段号`：直接改写回 `manuscript/`。段号会因插入/删除而变化，每次改完重新 grep。
+- 含图片、域代码（交叉引用、目录）、脚注引用的段落，工具会拒绝整段替换。这时用 python-docx 手工只改相关 run：`python3 tools/docx_dir.py pack manuscript/ /tmp/work.docx`，编辑后 `python3 tools/docx_dir.py unpack /tmp/work.docx manuscript/`。
+- 保留原有样式、编号、图片、表格、脚注、域代码，不得用纯文本重建整份文档。
+- 自检：`git diff --stat` 中 `manuscript/word/media/` 没有意外改动；改过的段落用 dump 复查。
 
 ## 写作要求
 - 学术专著文风：平实、准确，删口号和宣传腔（“范式”“革命”“基础设施”等，见清单第 14 条）。
