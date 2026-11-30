@@ -22,7 +22,7 @@ git pull -q --rebase origin claude/revision 2>/dev/null || true
 PROMPT='You are the overnight revision agent for the academic monograph 《低深度测序数据在基因组选择中的运用》. This run is one of an hourly series (0:00-7:00 Sydney time); runs continue each other'"'"'s progress. You are on branch claude/revision (already checked out and pulled).
 1. Run `date` and note the start time.
 2. Read CLAUDE.md (rules, mandatory) and 修改日志.md (progress) in full, then only the parts of 评审意见汇总.md relevant to the current item.
-3. Work through items by priority A(1-8) -> B(9-17) -> C(18-21) -> D(D1-D9), continuing from the first unfinished or in-progress item. Split big items into small steps. Use tools/paras.py as described in CLAUDE.md (python-docx is already installed; do not pip install).
+3. FIRST: if 今晚任务.md exists and its Progress list still has unfinished tasks, work on those tasks in the listed order, following its rules (figures and worked examples). Only when all of them are done, go back to 修改日志.md. Otherwise: work through items by priority A(1-8) -> B(9-17) -> C(18-21) -> D(D1-D9), continuing from the first unfinished or in-progress item. Split big items into small steps. Use tools/paras.py as described in CLAUDE.md (python-docx, matplotlib, numpy and scipy are already installed; do not pip install).
 4. After each small step: update 修改日志.md (status, next step, items for the author to verify/decide), then `git add -A && git commit -m "第N条：一句话说明" && git push -u origin claude/revision`. Usage limits may cut you off at any time, so never batch commits.
 5. Once 50 minutes have passed since the start, start no new step: append a run record to 修改日志.md (date/time, what was done, next step), commit, push, and stop.
 Hard rules: never invent references, numbers, prices, regulations or software details. Anything not directly supported by the manuscript, 模拟案例_SimGBS/results.json or the review comments gets marked in the text as 【待作者核实：……】 and listed in the log. Large new passages start with 【草稿，待作者审定】. If a review comment conflicts with results.json or you are unsure it is valid, do not change the text; log it as "⚠ 需作者决定". Keep all styles, images, tables and numbering; never rebuild the document from plain text. Write the manuscript in Chinese.'
@@ -34,6 +34,7 @@ perl -e 'alarm shift; exec @ARGV' 3300 "$CLAUDE" -p "$PROMPT" \
   --allowedTools "Read" "Edit" "Write" "Glob" "Grep" \
     "Bash(date*)" "Bash(git *)" "Bash(python3 *)" "Bash(python *)" \
     "Bash(ls *)" "Bash(wc *)" "Bash(head *)" "Bash(tail *)" "Bash(cat *)" "Bash(grep *)" "Bash(sed -n *)" \
+    "Bash(cp *)" "Bash(mkdir *)" "Bash(sips *)" "Bash(shasum *)" "Bash(file *)" \
   --disallowedTools "Bash(git push --force*)" "Bash(git push -f*)" "Bash(git reset --hard*)" "Bash(rm -rf*)"
 echo "== claude exit $? at $(date)"
 # safety net: commit/push anything left uncommitted
