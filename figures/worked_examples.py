@@ -52,8 +52,27 @@ def d2():
     return dict(hard=hard, dose=dose, Gh=Gh, Gd=Gd, Gk=Gk, den=den, x=x, k=k_)
 
 
+# ---------------- D3：选择响应算例（i、σ_A、L 为假设值） ----------------
+I_ASSUMED, SIGMA_A_ASSUMED, L_ASSUMED = 1.755, 1.0, 3.0   # 假设：选最优 10%（正态下 i≈1.755）；σ_A 取 1；L = 3 年
+
+
+def d3():
+    def acc(depth, method):
+        return next(x['acc'] for x in res['gs'] if str(x['depth']) == str(depth) and x['method'] == method)
+    rows = [('真实基因型', acc('true', '真实基因型')), ('1× 期望剂量（无 LD）', acc(1.0, '期望剂量')),
+            ('1× 参考单倍型 HMM 填充', acc(1.0, 'LD填充'))]
+    out = []
+    for nm, r in rows:
+        Rg = I_ASSUMED * r * SIGMA_A_ASSUMED
+        out.append((nm, r, Rg, Rg / L_ASSUMED, r / rows[0][1]))
+    return out
+
+
 if __name__ == '__main__':
     np.set_printoptions(precision=4, suppress=True, linewidth=140)
+    if sys.argv[1] == 'd3':
+        for o in d3():
+            print(o[0], f'r={o[1]:.4f} R/gen={o[2]:.4f} R/yr={o[3]:.4f} ratio={o[4]:.4f}')
     if sys.argv[1] == 'd2':
         r = d2()
         print('分母 Σ2p(1-p) =', r['den'])
