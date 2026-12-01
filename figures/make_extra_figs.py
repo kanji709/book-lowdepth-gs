@@ -126,6 +126,32 @@ def fig_het_undercall():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_het_undercall.png'); plt.close(fig)
 
 
+def fig_grm_shrink():
+    cr = {}
+    for r in res['imp']:
+        if r['method'] == '硬判':
+            cr.setdefault(float(r['depth']), []).append(r['callrate'])
+    rows = [r for r in res['grm'] if r['method'] == '期望剂量']
+    c = np.array([np.mean(cr[float(r['depth'])]) for r in rows])
+    dg = np.array([r['diag_mean'] for r in rows]); sl = np.array([r['off_slope'] for r in rows])
+    for ci, a, b, r in zip(c, dg, sl, rows):
+        print(f"d={r['depth']}: c={ci:.3f} c^2={ci**2:.4f} diag={a:.3f} off_slope={b:.4f}")
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    x = np.linspace(0, 1, 100)
+    ax.plot(x, x, color='0.6', ls='--', lw=1, label='$y=c$')
+    ax.plot(x, x ** 2, color='0.6', ls=':', lw=1.2, label='$y=c^2$')
+    ax.plot(c, dg, color='0', marker='o', ms=4.5, lw=1.2, label='对角元均值（期望剂量 GRM）')
+    ax.plot(c, sl, color='0.3', marker='^', ms=4.5, lw=1.2, ls='-.', label='非对角元回归系数（期望剂量 GRM）')
+    for ci, r in zip(c, rows):
+        if float(r['depth']) in (0.5, 2.0, 8.0, 16.0):
+            lab = f"{float(r['depth']):g}×"
+            ax.annotate(lab, (ci, r['diag_mean']), textcoords='offset points', xytext=(-14, 4), fontsize=7)
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1.05)
+    ax.set_xlabel('位点检出率 $c$（各深度的观测值）'); ax.set_ylabel('GRM 元素相对真值的尺度')
+    ax.legend(fontsize=7.2, loc='upper left')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_grm_shrink.png'); plt.close(fig)
+
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
