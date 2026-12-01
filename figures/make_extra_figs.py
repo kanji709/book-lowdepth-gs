@@ -152,6 +152,32 @@ def fig_grm_shrink():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_grm_shrink.png'); plt.close(fig)
 
 
+ME_ASSUMED = 1000   # 示意性假设，非模拟结果
+
+
+def fig_accuracy_vs_n():
+    cr = {}
+    for r in res['imp']:
+        if r['method'] == '硬判':
+            cr.setdefault(float(r['depth']), []).append(r['callrate'])
+    h2 = res['meta']['H2']
+    bud = {float(b['depth']): b['n_train'] for b in res['budget']}
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    n = np.linspace(50, 3000, 300)
+    sty = {0.5: ('0.55', '--', 's'), 1.0: ('0.3', '-.', '^'), 4.0: ('0', '-', 'o')}
+    for dep, (col, ls, mk) in sty.items():
+        c = float(np.mean(cr[dep]))
+        r = np.sqrt(n * h2 * c / (n * h2 * c + ME_ASSUMED))
+        ax.plot(n, r, color=col, ls=ls, lw=1.3, label=f'{dep:g}×（c = {c:.2f}）')
+        nb = bud[dep]; rb = np.sqrt(nb * h2 * c / (nb * h2 * c + ME_ASSUMED))
+        ax.plot([nb], [rb], color=col, marker=mk, ms=6, ls='none')
+        print(f'depth {dep}: c={c:.4f} N_budget={nb} r={rb:.4f}')
+    ax.set_xlabel('训练群规模 $N$'); ax.set_ylabel('示意预测准确度 $r$')
+    ax.set_ylim(0, 1.0); ax.set_xlim(0, 3000)
+    ax.legend(fontsize=7.5, loc='upper left', title='曲线：各深度；标记：固定预算下的 $N$', title_fontsize=7.5)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_accuracy_vs_n.png'); plt.close(fig)
+
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
