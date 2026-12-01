@@ -104,6 +104,28 @@ def fig_posterior_reads():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_posterior_reads.png'); plt.close(fig)
 
 
+def het_miss(d):
+    """returns (P(no reads), P(>=1 read, all from one allele)) for a heterozygote, Poisson(d), eps=0.
+    sum_{n>=1} Pois(n;d)*2*0.5^n = 2*(exp(-d/2) - exp(-d))."""
+    return np.exp(-d), 2 * (np.exp(-d / 2) - np.exp(-d))
+
+
+def fig_het_undercall():
+    d = np.linspace(0.5, 16, 300)
+    p0, p1 = het_miss(d)
+    for x in (0.5, 1, 2, 4, 8, 16):
+        a, b = het_miss(x)
+        print(f'd={x}: no reads {a:.4f}, one allele only {b:.4f}, total {a + b:.4f}')
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    ax.plot(d, p0, color='0.55', ls='--', lw=1.3, label='无读段')
+    ax.plot(d, p1, color='0.3', ls='-.', lw=1.3, label='有读段但只来自一个等位基因')
+    ax.plot(d, p0 + p1, color='0', lw=1.6, label='合计（被判为纯合或缺失）')
+    ax.set_xscale('log', base=2); ax.set_xticks(DEP); ax.set_xticklabels(['0.5', '1', '2', '4', '8', '16'])
+    ax.set_xlabel('平均测序深度（×）'); ax.set_ylabel('杂合位点概率'); ax.set_ylim(0, 1.0)
+    ax.legend(fontsize=7.5, loc='upper right')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_het_undercall.png'); plt.close(fig)
+
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:

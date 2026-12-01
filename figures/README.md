@@ -18,3 +18,4 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 3.2 检出率 vs 泊松 | make_extra_figs.py → fig_callrate_poisson | 新增 |
 | 图 3.5 LD 衰减 | make_extra_figs.py → fig_ld_decay | 新增 |
 | 图 2.13 后验概率 vs 读段 | make_extra_figs.py → fig_posterior_reads | 新增（本章 GL/GP 一节在第二章，不是第三章） |
+| 图 2.13 杂合漏检概率 | make_extra_figs.py → fig_het_undercall | 新增（插在图 2.12 之后） |
