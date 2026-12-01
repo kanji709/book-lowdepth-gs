@@ -90,8 +90,27 @@ def ch4():
     print('4.9 Gd[1,1]=%.3f  Gk[0,0]=%.3f  Gk[0,1]=%.3f' % (r['Gd'][1, 1], r['Gk'][0, 0], r['Gk'][0, 1]))
 
 
+def ch5():
+    print('== 第五章 ==')
+    i, sa, L = 2.0, 10.0, 2.0
+    rt = next(x['acc'] for x in res['gs'] if x['depth'] == 'true')
+    rd = next(x['acc'] for x in res['gs'] if str(x['depth']) == '1.0' and x['method'] == '期望剂量')
+    rh = next(x['acc'] for x in res['gs'] if str(x['depth']) == '1.0' and x['method'] == 'LD填充')
+    print(f'5.5 r_true={rt:.3f} r_dose1x={rd:.3f}  R_true={i * rt * sa / L:.2f} R_dose={i * rd * sa / L:.2f} diff={i * (rt - rd) * sa / L:.2f} ratio={rd / rt:.3f}')
+    for d in (1.0, 3.0, 10.0):
+        c = 1 + 0.5 * d
+        print(f'5.6 budget 2400 d={d}: C={c:.2f} n={math.floor(2400 / c)}')
+    for c in (0.1, 0.5):
+        sg = 0.3 / c; print(f'5.7 c={c}: sigma_g2={sg:.2f} h2={sg / (sg + 0.7):.4f}')
+    h = math.sqrt(0.3)
+    print(f'5.8 sqrt(0.3)={h:.4f}; 0.45/sqrt(0.3)={0.45 / h:.4f}; dose1x r*sqrt(h2)={rd * h:.4f} hmm1x={rh * h:.4f} true={rt * h:.4f}')
+    b = res['budget']
+    print('5.9 budget acc:', [(x['depth'], x['n_train'], round(x['acc'], 3), round(x['acc_sd'], 3)) for x in b])
+    print(f"   best-worst={b[0]['acc'] - b[-1]['acc']:.3f}  0.5x-1x={b[0]['acc'] - b[1]['acc']:.4f} sd(0.5x)={b[0]['acc_sd']:.3f} sd(1x)={b[1]['acc_sd']:.3f}")
+
+
 if __name__ == '__main__':
     np.set_printoptions(precision=6, suppress=True)
-    which = sys.argv[1:] or ['2', '3', '4']
+    which = sys.argv[1:] or ['2', '3', '4', '5']
     for w in which:
         globals()['ch' + w]()
