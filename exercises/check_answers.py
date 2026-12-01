@@ -69,8 +69,29 @@ def ch3():
     print('   meta ld:', {k: round(v, 3) for k, v in res['meta']['ld'].items()})
 
 
+def ch4():
+    print('== 第四章 ==')
+    X = np.array([[0, 1, 2], [1, 1, 0], [2, 0, 1]], float); pf = np.array([0.5, 0.4, 0.5])
+    Z = (X - 2 * pf) / np.sqrt(2 * pf * (1 - pf)); G = Z @ Z.T / X.shape[1]
+    print('4.5 2p', 2 * pf, 'sd', np.sqrt(2 * pf * (1 - pf)).round(4))
+    print('4.5 Z\n', Z.round(4)); print('4.5 G\n', G.round(4))
+    Gm = np.array([[1, 1.2], [1.2, 1]]); lam = 0.2
+    Gl = (1 - lam) * Gm + lam * np.eye(2)
+    print('4.7 eig before', np.linalg.eigvalsh(Gm).round(3), 'after', np.linalg.eigvalsh(Gl).round(3), 'Glam', Gl.round(3).tolist())
+    print('4.6/4.8 期望剂量 GRM：c, c^2, 对角元均值, 非对角元回归系数, diag/c, slope/c^2')
+    for r in res['grm']:
+        if r['method'] == '期望剂量':
+            d = float(r['depth']); c = imp(d, '硬判', 'callrate')
+            print(f"   {d}x: c={c:.3f} c2={c * c:.4f} diag={r['diag_mean']:.3f} slope={r['off_slope']:.4f} diag/c={r['diag_mean'] / c:.3f} slope/c2={r['off_slope'] / c ** 2:.3f}")
+    import sys as _s
+    _s.path.insert(0, os.path.join(HERE, '..', 'figures'))
+    import worked_examples as w
+    r = w.d2()
+    print('4.9 Gd[1,1]=%.3f  Gk[0,0]=%.3f  Gk[0,1]=%.3f' % (r['Gd'][1, 1], r['Gk'][0, 0], r['Gk'][0, 1]))
+
+
 if __name__ == '__main__':
     np.set_printoptions(precision=6, suppress=True)
-    which = sys.argv[1:] or ['2', '3']
+    which = sys.argv[1:] or ['2', '3', '4']
     for w in which:
         globals()['ch' + w]()
