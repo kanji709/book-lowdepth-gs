@@ -109,8 +109,31 @@ def ch5():
     print(f"   best-worst={b[0]['acc'] - b[-1]['acc']:.3f}  0.5x-1x={b[0]['acc'] - b[1]['acc']:.4f} sd(0.5x)={b[0]['acc_sd']:.3f} sd(1x)={b[1]['acc_sd']:.3f}")
 
 
+def ch1():
+    print('== 第一章 ==')
+    for d in (0.1, 0.25, 0.5, 1, 2, 4):
+        print(f'1.5/1.7 d={d}: P(0)=e^-d={math.exp(-d):.4f} covered={1 - math.exp(-d):.4f}')
+    for d in (0.5, 1.0):
+        c = imp(d, '硬判', 'callrate')
+        print(f'1.6 {d}x: sim callrate={c:.4f} missing={1 - c:.4f}; poisson missing={math.exp(-d):.4f}')
+
+
+def ch6():
+    print('== 第六章 ==')
+    for d in (0.5, 4.0):
+        c = 1 + 0.5 * d
+        print(f'6.5 budget 3000 d={d}: C={c:.2f} n={math.floor(3000 / c)}')
+    print('6.5 ratio', math.floor(3000 / 1.25) / math.floor(3000 / 3.0))
+    t = next(x['acc'] for x in res['gs'] if x['depth'] == 'true')
+    print('6.7 acc/true by depth: 期望剂量 | HMM')
+    for d in (0.5, 1.0, 2.0, 4.0, 8.0, 16.0):
+        a = next(x['acc'] for x in res['gs'] if str(x['depth']) == str(d) and x['method'] == '期望剂量')
+        b = next(x['acc'] for x in res['gs'] if str(x['depth']) == str(d) and x['method'] == 'LD填充')
+        print(f'   {d}x: dose={a / t:.3f} hmm={b / t:.3f}')
+
+
 if __name__ == '__main__':
     np.set_printoptions(precision=6, suppress=True)
-    which = sys.argv[1:] or ['2', '3', '4', '5']
+    which = sys.argv[1:] or ['1', '2', '3', '4', '5', '6']
     for w in which:
         globals()['ch' + w]()
