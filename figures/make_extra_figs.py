@@ -72,6 +72,38 @@ def fig_ld_decay():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_ld_decay.png'); plt.close(fig)
 
 
+def posterior(nA, na, p=0.6, eps=0.001):
+    """book model: P(read=A|AA)=1-eps, |Aa)=0.5, |aa)=eps/3; HWE prior; returns (AA, Aa, aa)."""
+    lik = np.array([(1 - eps) ** nA * (eps / 3) ** na, 0.5 ** (nA + na), (eps / 3) ** nA * (1 - eps) ** na])
+    pri = np.array([p * p, 2 * p * (1 - p), (1 - p) ** 2])
+    post = lik * pri
+    return post / post.sum()
+
+
+CASES = [(1, 0), (2, 0), (3, 0), (1, 1), (2, 1)]
+
+
+def fig_posterior_reads():
+    labs = ['(A)', '(A, A)', '(A, A, A)', '(A, a)', '(A, A, a)']
+    P = np.array([posterior(*c) for c in CASES])
+    for l, row in zip(labs, P):
+        print(l, ' '.join(f'{x:.6f}' for x in row))
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    cols = ['0.15', '0.55', '0.9']; names = ['P(AA)', 'P(Aa)', 'P(aa)']
+    bottom = np.zeros(len(labs))
+    for j in range(3):
+        ax.bar(range(len(labs)), P[:, j], bottom=bottom, color=cols[j], edgecolor='0', lw=0.5, width=0.6, label=names[j])
+        for i in range(len(labs)):
+            if P[i, j] > 0.06:
+                ax.text(i, bottom[i] + P[i, j] / 2, f'{P[i, j]:.2f}', ha='center', va='center', fontsize=7.5,
+                        color='white' if j == 0 else 'black')
+        bottom += P[:, j]
+    ax.set_xticks(range(len(labs))); ax.set_xticklabels(labs, fontsize=8)
+    ax.set_xlabel('观测到的读段'); ax.set_ylabel('基因型后验概率'); ax.set_ylim(0, 1.0)
+    ax.legend(fontsize=7.5, loc='upper center', bbox_to_anchor=(0.5, 1.13), ncol=3)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_posterior_reads.png'); plt.close(fig)
+
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:

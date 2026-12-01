@@ -17,3 +17,4 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 5.2 名义遗传力随深度 | figures/make_extra_figs.py → fig_h2_depth | 新增（out/fig_h2_depth.png） |
 | 图 3.2 检出率 vs 泊松 | make_extra_figs.py → fig_callrate_poisson | 新增 |
 | 图 3.5 LD 衰减 | make_extra_figs.py → fig_ld_decay | 新增 |
+| 图 2.13 后验概率 vs 读段 | make_extra_figs.py → fig_posterior_reads | 新增（本章 GL/GP 一节在第二章，不是第三章） |
