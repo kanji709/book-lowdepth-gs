@@ -21,3 +21,4 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 2.13 杂合漏检概率 | make_extra_figs.py → fig_het_undercall | 新增（插在图 2.12 之后） |
 | 图 4.2 GRM 收缩 vs c | make_extra_figs.py → fig_grm_shrink | 新增 |
 | 图 5.4 解析近似 r vs N | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
+| 图 6.1 分型策略流程 | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |

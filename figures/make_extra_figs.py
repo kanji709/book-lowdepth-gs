@@ -178,6 +178,36 @@ def fig_accuracy_vs_n():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_accuracy_vs_n.png'); plt.close(fig)
 
 
+def fig_decision_flow():
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 6.4); ax.axis('off')
+
+    def box(x, y, w, h, text, fc='white', fs=8):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle='round,pad=0.02,rounding_size=0.12',
+                                    fc=fc, ec='0', lw=0.9))
+        ax.text(x, y, text, ha='center', va='center', fontsize=fs, linespacing=1.35)
+
+    def arrow(x0, y0, x1, y1, label=None, dx=0.0, dy=0.12):
+        ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', lw=0.9, color='0'))
+        if label:
+            ax.text((x0 + x1) / 2 + dx, (y0 + y1) / 2 + dy, label, fontsize=7.5, ha='center')
+
+    box(2.6, 5.6, 4.6, 0.9, '已有成熟商业芯片，群体规模中等，\n系谱较完整？', '0.92')
+    box(7.6, 5.6, 4.0, 0.9, '芯片 + 系谱，做 ssGBLUP')
+    arrow(4.9, 5.6, 5.6, 5.6, '是')
+    box(2.6, 3.9, 4.6, 0.9, '没有芯片或芯片对本地品种效率低，\n但可建立高深度参考面板？', '0.92')
+    arrow(2.6, 5.15, 2.6, 4.35, '否', dx=0.25, dy=0)
+    box(7.6, 3.9, 4.0, 0.9, 'LDS（或 GBS）+ 参考单倍型填充')
+    arrow(4.9, 3.9, 5.6, 3.9, '是')
+    box(2.6, 2.2, 4.6, 0.9, '没有芯片、没有参考面板，\n群体亲缘较近？', '0.92')
+    arrow(2.6, 3.45, 2.6, 2.65, '否', dx=0.25, dy=0)
+    box(7.6, 2.2, 4.0, 1.1, 'GBS + 不依赖参考面板的填充，或直接\n基于读段的关系矩阵；须明确精度局限')
+    arrow(4.9, 2.2, 5.6, 2.2, '是')
+    box(5.0, 0.55, 9.2, 0.8, '群体较大、成本压力大、主要为加性性状：优先评估较低深度加大样本的方案，\n并先用模拟或小规模试验验证', '0.92')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_decision_flow.png'); plt.close(fig)
+
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
