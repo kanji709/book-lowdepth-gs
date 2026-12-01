@@ -14,3 +14,4 @@
 
 New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in `figures/out/`
 (agent appends rows below).
+| 图 5.2 名义遗传力随深度 | figures/make_extra_figs.py → fig_h2_depth | 新增（out/fig_h2_depth.png） |
