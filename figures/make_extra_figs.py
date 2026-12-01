@@ -60,6 +60,18 @@ def fig_callrate_poisson():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_callrate_poisson.png'); plt.close(fig)
 
 
+def fig_ld_decay():
+    ld = res['meta']['ld']
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    k = list(ld.keys()); v = [ld[x] for x in k]
+    ax.bar(range(len(k)), v, color='0.45', width=0.65)
+    for i, y in enumerate(v):
+        ax.text(i, y + 0.002, f'{y:.3f}', ha='center', fontsize=7.5)
+    ax.set_xticks(range(len(k))); ax.set_xticklabels([x.replace('kb', '') for x in k], fontsize=8)
+    ax.set_xlabel('SNP 对的物理距离（kb）'); ax.set_ylabel('平均 $r^2$'); ax.set_ylim(0, 0.115)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_ld_decay.png'); plt.close(fig)
+
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
