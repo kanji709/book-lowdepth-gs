@@ -68,8 +68,73 @@ def d3():
     return out
 
 
+# ---------------- 附录二（数量遗传学与统计基础）算例：均为示例数据 ----------------
+def b1(p=0.6, a=1.0, d=0.5):
+    """单位点：平均效应、育种值、显性离差与方差组分。p 为 A1 频率，基因型值 +a、d、−a。"""
+    q = 1 - p
+    M = a * (p - q) + 2 * p * q * d
+    alpha = a + d * (q - p)
+    freq = np.array([p * p, 2 * p * q, q * q])
+    gval = np.array([a, d, -a])
+    bv = np.array([2 * q * alpha, (q - p) * alpha, -2 * p * alpha])
+    dom = gval - M - bv
+    return dict(M=M, alpha=alpha, bv=bv, dom=dom, VA=2 * p * q * alpha ** 2, VD=(2 * p * q * d) ** 2,
+                check_VA=float(freq @ bv ** 2), check_mean_bv=float(freq @ bv), check_VD=float(freq @ dom ** 2))
+
+
+PED = [(0, 0), (0, 0), (1, 2), (1, 3)]  # 个体 1–4 的（父, 母），0 = 未知（示例系谱）
+
+
+def amat(ped=PED):
+    """表格法（递推）计算加性关系矩阵 A。"""
+    n = len(ped)
+    A = np.zeros((n, n))
+    for i in range(n):
+        s, d = ped[i]
+        for j in range(i):
+            v = 0.0
+            if s: v += 0.5 * A[j, s - 1]
+            if d: v += 0.5 * A[j, d - 1]
+            A[i, j] = A[j, i] = v
+        A[i, i] = 1 + (0.5 * A[s - 1, d - 1] if s and d else 0)
+    return A
+
+
+Y_B4 = {2: 2.8, 3: 4.1, 4: 4.6}  # 个体 2、3、4 的表型（示例数据），个体 1 无记录
+H2_B4 = 0.3
+
+
+def b4(K=None, y=Y_B4, h2=H2_B4):
+    """一个固定效应（总均值）的动物模型 MME：y = 1μ + Zu + e，Var(u)=Kσ²_A，λ=σ²_e/σ²_A。"""
+    K = amat() if K is None else K
+    n = K.shape[0]
+    ids = sorted(y)
+    yv = np.array([y[i] for i in ids])
+    X = np.ones((len(ids), 1))
+    Z = np.zeros((len(ids), n))
+    for r, i in enumerate(ids):
+        Z[r, i - 1] = 1
+    lam = (1 - h2) / h2
+    Kinv = np.linalg.inv(K)
+    C = np.block([[X.T @ X, X.T @ Z], [Z.T @ X, Z.T @ Z + lam * Kinv]])
+    rhs = np.concatenate([X.T @ yv, Z.T @ yv])
+    sol = np.linalg.solve(C, rhs)
+    Cinv = np.linalg.inv(C)
+    pev_over_s2e = np.diag(Cinv)[1:]          # PEV = C^{uu} σ²_e
+    rel = 1 - pev_over_s2e * lam / np.diag(K)  # r² = 1 − PEV/(K_ii σ²_A)
+    return dict(lam=lam, Kinv=Kinv, C=C, rhs=rhs, mu=sol[0], u=sol[1:], rel=rel)
+
+
 if __name__ == '__main__':
     np.set_printoptions(precision=4, suppress=True, linewidth=140)
+    if sys.argv[1] == 'b1':
+        for k, v in b1().items():
+            print(k, v)
+    if sys.argv[1] == 'b3':
+        print('A =\n', amat()); print('F =', np.diag(amat()) - 1)
+    if sys.argv[1] == 'b4':
+        for k, v in b4().items():
+            print(k, '\n', v)
     if sys.argv[1] == 'd3':
         for o in d3():
             print(o[0], f'r={o[1]:.4f} R/gen={o[2]:.4f} R/yr={o[3]:.4f} ratio={o[4]:.4f}')
