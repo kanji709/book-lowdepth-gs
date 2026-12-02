@@ -658,6 +658,32 @@ def fig_gs_slope():
     ax.legend(fontsize=7, loc='lower center', bbox_to_anchor=(0.62, 0.12))
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_gs_slope.png'); plt.close(fig)
 
+
+def fig_gain_vs_r():
+    """第五章（F15）：每年选择响应 R = i·r·σ_A/L 随准确度 r 的变化（i = 1.755、σ_A = 1 为表 5.x 的假设；
+    L = 1、2、3、5 年），并标出选择响应算例表中 L = 3 年的三个点（r 取自 results.json）。"""
+    from scipy.stats import norm
+    q = norm.ppf(0.9); i_ = norm.pdf(q) / 0.1
+    r = np.linspace(0, 1, 101)
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    for L, (c, ls) in zip([1, 2, 3, 5], [('0', '-'), ('0.3', '--'), ('0.5', '-.'), ('0.7', ':')]):
+        ax.plot(r, i_ * r / L, color=c, ls=ls, lw=1.2, label=f'L = {L} 年')
+    acc = {(str(x['depth']), x['method']): x['acc'] for x in res['gs']}
+    pts = [('真实基因型', acc[('true', '真实基因型')], 'o'), ('1× 填充', acc[('1.0', 'LD填充')], 's'),
+           ('1× 期望剂量', acc[('1.0', '期望剂量')], '^')]
+    for lab, a, mk in pts:
+        y = i_ * a / 3
+        ax.plot([a], [y], marker=mk, color='0', ms=5, ls='none')
+        print(f'{lab}: r={a:.4f} R/yr(L=3)={y:.4f}; L=2: {i_ * a / 2:.4f}')
+    ax.annotate('真实基因型与 1× 填充\n（几乎重合）', (acc[('true', '真实基因型')], i_ * acc[('true', '真实基因型')] / 3),
+                xytext=(0.80, 0.12), fontsize=7, arrowprops=dict(arrowstyle='-', lw=0.6, color='0.4'))
+    ax.annotate('1× 期望剂量', (acc[('1.0', '期望剂量')], i_ * acc[('1.0', '期望剂量')] / 3),
+                xytext=(0.50, 0.08), fontsize=7, arrowprops=dict(arrowstyle='-', lw=0.6, color='0.4'))
+    ax.set_xlabel('预测准确度 r'); ax.set_ylabel('每年选择响应（$\\sigma_A$ 单位）')
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1.8)
+    ax.legend(fontsize=7.5, loc='upper left', title=f'i = {i_:.3f}（留种 10%），$\\sigma_A$ = 1', title_fontsize=7)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_gain_vs_r.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:

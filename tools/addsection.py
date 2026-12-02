@@ -1,5 +1,5 @@
 """在书稿某段之后插入一组段落，格式逐段复制自现有段落（不重建文档）。
-用法：python3 tools/addsection.py 源文件.txt 插入位置段号 标题模板段号 小标题模板段号 正文模板段号 [代码模板段号]
+用法：python3 tools/addsection.py 源文件.txt 插入位置段号（或 b段号＝插在该段之前，用于表格之后） 标题模板段号 小标题模板段号 正文模板段号 [代码模板段号]
 源文件每行一段：
   "# 文字"   → 标题（复制标题模板，段前分页）
   "## 文字"  → 小标题（复制小标题模板）
@@ -17,7 +17,9 @@ from docx.oxml.ns import qn  # noqa: E402
 
 
 def main(a):
-    src, at, ti, ci, bi = a[0], int(a[1]), int(a[2]), int(a[3]), int(a[4])
+    # 插入位置写成 b段号（如 b1307）时，插在该段之前（紧跟其前一个元素，可以是表格）
+    before = a[1].startswith('b')
+    src, at, ti, ci, bi = a[0], int(a[1].lstrip('b')), int(a[2]), int(a[3]), int(a[4])
     di = int(a[5]) if len(a) > 5 else bi
     fd, path = tempfile.mkstemp(suffix='.docx'); os.close(fd)
     try:
@@ -25,7 +27,7 @@ def main(a):
         doc = docx.Document(path)
         P = doc.paragraphs
         tpl = {k: copy.deepcopy(P[i]._p) for k, i in dict(title=ti, chap=ci, body=bi, code=di).items()}
-        anchor = P[at]._p
+        anchor = P[at]._p.getprevious() if before else P[at]._p
         n = 0
         for line in open(src, encoding='utf8').read().splitlines():
             if not line.strip():
