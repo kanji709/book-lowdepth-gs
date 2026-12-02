@@ -777,6 +777,49 @@ def fig_roadmap():
     ax.text(5.0, 0.12, '各阶段的投入、周期与验收指标需结合具体育种单位确定（示意）', ha='center', fontsize=6.8)
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_roadmap.png'); plt.close(fig)
 
+
+def fig_pedigree_A():
+    """附录二.3（F20）：示例系谱（个体 4 为父女交配后代）及其加性关系矩阵 A（worked_examples.amat）。"""
+    from matplotlib.patches import Rectangle, Circle, Polygon
+    sys.path.insert(0, HERE)
+    import worked_examples as w
+    A = w.amat()
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw=dict(width_ratios=[1, 1]))
+    ax = axs[0]; ax.set_xlim(0, 6); ax.set_ylim(-0.9, 5.2); ax.set_aspect('equal'); ax.axis('off')
+    pos = {1: (1.5, 4.3), 2: (4.5, 4.3), 3: (4.5, 2.5), 4: (3.0, 0.8)}
+    r = 0.38
+    ax.add_patch(Rectangle((pos[1][0] - r, pos[1][1] - r), 2 * r, 2 * r, fc='white', ec='0', lw=1.0))
+    for k in (2, 3):
+        ax.add_patch(Circle(pos[k], r, fc='white', ec='0', lw=1.0))
+    x4, y4 = pos[4]
+    ax.add_patch(Polygon([(x4, y4 + r * 1.2), (x4 + r * 1.2, y4), (x4, y4 - r * 1.2), (x4 - r * 1.2, y4)],
+                         fc='0.8', ec='0', lw=1.0))
+    for k, (x, y) in pos.items():
+        ax.text(x, y, str(k), ha='center', va='center', fontsize=9)
+    ax.plot([pos[1][0] + r, pos[2][0] - r], [4.3, 4.3], color='0', lw=0.9)          # 1 × 2
+    ax.plot([3.0, 3.0], [4.3, 3.4], color='0', lw=0.9); ax.plot([3.0, 4.5], [3.4, 3.4], color='0', lw=0.9)
+    ax.plot([4.5, 4.5], [3.4, 2.5 + r], color='0', lw=0.9)                          # → 3
+    ax.plot([1.5, 1.5], [4.3 - r, 1.65], color='0', lw=0.9); ax.plot([1.5, 4.5], [1.65, 1.65], color='0', lw=0.9)
+    ax.plot([4.5, 4.5], [2.5 - r, 1.65], color='0', lw=0.9)                         # 1 × 3
+    ax.plot([3.0, 3.0], [1.65, y4 + r * 1.2], color='0', lw=0.9)                    # → 4
+    ax.text(3.0, -0.85, '方形：雄；圆形：雌；菱形：性别未指定\n（灰色为近交个体，近交系数 F = 0.25）', fontsize=6.8, ha='center')
+    ax.set_title('（a）示例系谱（个体 4 为父女交配后代）', fontsize=8.5)
+    ax = axs[1]
+    ax.imshow(A, cmap='Greys', vmin=0, vmax=1.4)
+    for i in range(4):
+        for j in range(4):
+            v = A[i, j]
+            ax.text(j, i, f'{v:.2f}', ha='center', va='center', fontsize=8, color='white' if v > 0.8 else 'black')
+    ax.set_xticks(range(4)); ax.set_yticks(range(4))
+    labs = [f'个体{i}' for i in range(1, 5)]
+    ax.set_xticklabels(labs, fontsize=7.5); ax.set_yticklabels(labs, fontsize=7.5)
+    ax.tick_params(length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(True); sp.set_linewidth(0.6)
+    ax.set_title('（b）加性关系矩阵 A', fontsize=8.5)
+    print(A)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_pedigree_A.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:

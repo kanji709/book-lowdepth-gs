@@ -57,11 +57,12 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 
 | Appendix figures (附图, no chapter renumbering) | Source | Media |
 |---|---|---|
-| 附图 2-4 HWE 基因型频率（附录二.7） | make_extra_figs.py → fig_hwe | media/image10.png（新增） |
-| 附图 2-2 MME 算例表型离差与 BLUP（附录二.4） | make_extra_figs.py → fig_mme_toy | media 新增 |
-| 附图 2-3 截断选择（附录二.6） | make_extra_figs.py → fig_truncation | media 新增 |
+| 附图 2-5 HWE 基因型频率（附录二.7） | make_extra_figs.py → fig_hwe | media/image10.png（新增） |
+| 附图 2-3 MME 算例表型离差与 BLUP（附录二.4） | make_extra_figs.py → fig_mme_toy | media 新增 |
+| 附图 2-4 截断选择（附录二.6） | make_extra_figs.py → fig_truncation | media 新增 |
 | 附图 2-1 单基因座回归（附录二.1） | make_extra_figs.py → fig_single_locus | media 新增 |
-| 附图 2-5 LD 理论衰减（附录二.7） | make_extra_figs.py → fig_ld_theory | media 新增 |
+| 附图 2-6 LD 理论衰减（附录二.7） | make_extra_figs.py → fig_ld_theory | media 新增 |
+| 附图 2-2 示例系谱与 A 矩阵（附录二.3，F20） | make_extra_figs.py → fig_pedigree_A | media/image30.png（新增） |
 
 - 2026-12-03 08:10 起：第三章新增图 3.1（F3），原图 3.1–3.5 顺延为 3.2–3.6（用 tools/renum.py 全书替换，22 处）。上表“原”字标注为旧号。
 - 随后第三章再新增图 3.2（F4），原 3.2–3.6 再顺延为 3.3–3.7（renum.py，22 处）。

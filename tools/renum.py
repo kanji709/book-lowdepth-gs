@@ -2,7 +2,7 @@
 把全书（正文、表格、修订插入内）“图 3.N”（N ≥ 1）改为“图 3.(N+增量)”。
 在 run 内做正则替换（不含已删除文字），保留公式/域/图片；
 若某段落拼接文字中的匹配数多于 run 内替换数（编号被拆在多个 run 中），打印 SPLIT 供人工处理。
-不处理“附图”“附表”。"""
+第一个参数为“附图”或“附表”时处理“附图 2-N”式编号；否则不处理附图、附表。"""
 import os, re, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from docx_dir import pack, unpack  # noqa: E402
@@ -11,7 +11,8 @@ from docx.oxml.ns import qn  # noqa: E402
 
 kind, ch, start = sys.argv[1], sys.argv[2], int(sys.argv[3])
 delta = int(sys.argv[4]) if len(sys.argv) > 4 else 1
-pat = re.compile(rf'(?<!附)({kind}\s*{ch}[.．])(\d+)')
+pat = (re.compile(rf'({kind}\s*{ch}[-－])(\d+)') if kind.startswith('附')   # 附图 2-N、附表 3-N
+       else re.compile(rf'(?<!附)({kind}\s*{ch}[.．])(\d+)'))
 
 
 def sub(m):
