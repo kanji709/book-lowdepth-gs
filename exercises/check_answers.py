@@ -132,8 +132,20 @@ def ch6():
         print(f'   {d}x: dose={a / t:.3f} hmm={b / t:.3f}')
 
 
+def chA2():
+    """附录二习题 A2.1（A 矩阵）与 A2.2（3 个体 MME），复用 figures/worked_examples.py。"""
+    print('== 附录二 ==')
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figures'))
+    import worked_examples as w
+    A = w.amat([(0, 0), (0, 0), (1, 2), (3, 2)])
+    print('A2.1 A =\n', A, '\n  F =', np.diag(A) - 1)
+    r = w.b4(K=w.amat([(0, 0), (0, 0), (1, 2)]), y={1: 5.0, 2: 3.0, 3: 4.6}, h2=0.5)
+    print('A2.2 lambda =', r['lam'], '\n  A^-1 =\n', r['Kinv'], '\n  LHS =\n', r['C'], '\n  RHS =', r['rhs'])
+    print('  mu =', round(r['mu'], 4), ' u =', np.round(r['u'], 4), ' r2 =', np.round(r['rel'], 4))
+
+
 if __name__ == '__main__':
     np.set_printoptions(precision=6, suppress=True)
-    which = sys.argv[1:] or ['1', '2', '3', '4', '5', '6']
+    which = sys.argv[1:] or ['1', '2', '3', '4', '5', '6', 'A2']
     for w in which:
         globals()['ch' + w]()
