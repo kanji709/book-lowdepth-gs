@@ -752,6 +752,31 @@ def fig_cost_structure():
         print(d, c, k, f'seq share {0.5 * d / c:.3f}')
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_cost_structure.png'); plt.close(fig)
 
+
+def fig_roadmap():
+    """第六章（F18）：基于低深度测序的基因组选择分阶段实施路线（示意）。阶段与内容取自第五章第三节
+    “补充八”（三个阶段）、“补充二”/表 5.6、表 5.5、“补充三”“补充七”与第六章第二节（滚动更新）。"""
+    fig, ax = plt.subplots(figsize=(7.2, 3.4))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 4.6); ax.axis('off')
+    box, arrow = _flow_helpers(ax)
+    W, H, y = 1.78, 1.75, 2.7
+    xs = [1.0, 3.0, 5.0, 7.0, 9.0]
+    items = [('方案论证', '选择分型方案\n（第五章补充二、\n表 5.6）\n成本核算\n（表 5.5、图 6.1）'),
+             ('阶段一', '核心群高深度测序\n建设参考面板\n（第五章补充三）'),
+             ('阶段二', '小规模验证：与芯片\n或系谱评估对照，\n前瞻式验证\n（补充七、图 5.8）'),
+             ('阶段三', '扩大候选群\n低深度分型，纳入\n常规遗传评估'),
+             ('持续更新', '随新数据更新\n参考面板与模型，\n监测准确度与离散度\n（第六章第二节）')]
+    for x, (t, body) in zip(xs, items):
+        box(x, y, W, H, body, fs=6.8, fc='0.92' if t.startswith('阶段') else 'white')
+        ax.text(x, y + H / 2 + 0.22, t, ha='center', fontsize=8)
+    for a, b in zip(xs[:-1], xs[1:]):
+        arrow(a + W / 2, y, b - W / 2, y)
+    ax.annotate('', xy=(xs[1], y - H / 2 - 0.05), xytext=(xs[4], y - H / 2 - 0.05),
+                arrowprops=dict(arrowstyle='->', lw=0.8, color='0.35', ls=(0, (3, 2)), connectionstyle='arc3,rad=-0.25'))
+    ax.text(5.0, 0.55, '验证不达标或群体结构变化时，回到参考面板建设', ha='center', fontsize=6.8, color='0.3')
+    ax.text(5.0, 0.12, '各阶段的投入、周期与验收指标需结合具体育种单位确定（示意）', ha='center', fontsize=6.8)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_roadmap.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
