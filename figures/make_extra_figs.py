@@ -336,6 +336,49 @@ def fig_het_binom():
     axs[0].set_ylabel('概率'); axs[0].set_ylim(0, 0.7)
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_het_binom.png'); plt.close(fig)
 
+
+def fig_hmm_mosaic():
+    """第三章（F3）：参考单倍型 HMM（Li–Stephens 思路）示意：目标单倍型是参考单倍型的镶嵌，
+    稀疏读段位点为观测，其余位点按所复制的参考单倍型填充。示意数据（固定种子）。"""
+    from matplotlib.patches import Rectangle
+    rng = np.random.default_rng(20261203)
+    K, M = 5, 24
+    H = rng.integers(0, 2, size=(K, M))
+    segs = [(0, 8, 1), (8, 16, 3), (16, 24, 0)]          # (起, 止, 被复制的参考单倍型下标)
+    tgt = np.concatenate([H[k, a:b] for a, b, k in segs])
+    obs = [2, 5, 11, 14, 19, 22]                          # 有读段的位点
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    ax.set_xlim(-2.6, M + 0.6); ax.set_ylim(-2.9, K + 0.9); ax.axis('off')
+    for k in range(K):
+        y = K - k
+        ax.text(-0.4, y + 0.4, f'参考单倍型 {k + 1}', ha='right', va='center', fontsize=7.5)
+        for a, b, kk in segs:
+            if kk == k:
+                ax.add_patch(Rectangle((a - 0.08, y - 0.08), b - a + 0.16, 0.96, fc='0.82', ec='none'))
+        for j in range(M):
+            ax.add_patch(Rectangle((j + 0.1, y + 0.1), 0.8, 0.6, fc='0.15' if H[k, j] else 'white', ec='0.4', lw=0.4))
+    yt = -1.3
+    ax.text(-0.4, yt + 0.4, '目标单倍型', ha='right', va='center', fontsize=7.5)
+    for j in range(M):
+        if j in obs:
+            ax.add_patch(Rectangle((j + 0.1, yt + 0.1), 0.8, 0.6, fc='0.15' if tgt[j] else 'white', ec='0', lw=1.4))
+            ax.plot(j + 0.5, yt + 0.95, marker='v', color='0', ms=4)
+        else:
+            ax.add_patch(Rectangle((j + 0.1, yt + 0.1), 0.8, 0.6, fc='0.55' if tgt[j] else '0.93', ec='0.5', lw=0.4, ls='--'))
+    for a, b, k in segs:
+        ax.annotate('', xy=((a + b) / 2, yt + 1.05), xytext=((a + b) / 2, K - k - 0.05),
+                    arrowprops=dict(arrowstyle='->', lw=0.7, color='0.35', ls=(0, (3, 2))), zorder=0)
+        ax.text((a + b) / 2 + 0.3, yt + 1.35, f'复制参考 {k + 1}', fontsize=7, ha='left')
+    for a, b, k in segs[1:]:
+        ax.plot([a, a], [yt - 0.05, yt + 0.85], color='0', lw=1.0)
+        ax.text(a, yt - 0.35, '重组切换', ha='center', fontsize=7)
+    ax.text(0, -2.45, '黑/白方块：两种等位基因；浅灰底：目标单倍型在该区段复制的参考单倍型。',
+            fontsize=7, ha='left', va='center')
+    ax.text(0, -2.85, '目标单倍型中，粗框加 ▼ 为有读段的观测位点；虚框（深灰/浅灰）为按所复制的参考单倍型填充的位点。',
+            fontsize=7, ha='left', va='center')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_hmm_mosaic.png'); plt.close(fig)
+
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
