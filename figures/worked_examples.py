@@ -141,8 +141,26 @@ def w1(G=G_W1):
     return r
 
 
+# ---------------- W3：第三章 2×2 单倍型表的 LD（示例数据） ----------------
+HAP_W3 = {'A1B1': 90, 'A1B2': 10, 'A2B1': 20, 'A2B2': 80}  # 参考面板 200 条单倍型
+
+
+def w3(h=HAP_W3):
+    n = sum(h.values())
+    pA, pB, pAB = (h['A1B1'] + h['A1B2']) / n, (h['A1B1'] + h['A2B1']) / n, h['A1B1'] / n
+    D = pAB - pA * pB
+    r2 = D ** 2 / (pA * (1 - pA) * pB * (1 - pB))
+    Dmax = min(pA * (1 - pB), (1 - pA) * pB) if D > 0 else min(pA * pB, (1 - pA) * (1 - pB))
+    pB_A1 = h['A1B1'] / (h['A1B1'] + h['A1B2']); pB_A2 = h['A2B1'] / (h['A2B1'] + h['A2B2'])
+    var_expl = pA * (pB_A1 - pB) ** 2 + (1 - pA) * (pB_A2 - pB) ** 2
+    return dict(pA=pA, pB=pB, D=D, r2=r2, Dprime=D / Dmax, pB_given_A1=pB_A1, pB_given_A2=pB_A2,
+                var_explained_ratio=var_expl / (pB * (1 - pB)))
+
+
 if __name__ == '__main__':
     np.set_printoptions(precision=4, suppress=True, linewidth=140)
+    if sys.argv[1] == 'w3':
+        print(w3())
     if sys.argv[1] == 'w1':
         for k, v in w1().items():
             print(k, '\n', v)
