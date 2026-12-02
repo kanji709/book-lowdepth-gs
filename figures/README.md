@@ -32,9 +32,10 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 5.4 GEBV 回归系数（离散度）随深度（F13，12-03） | make_extra_figs.py → fig_gs_slope | media/image25.png（新增） |
 | 图 5.5 每年选择响应 vs r、L（F15，12-03） | make_extra_figs.py → fig_gain_vs_r | media/image26.png（新增） |
 | 图 5.8 验证方案示意（F12，12-03） | make_extra_figs.py → fig_validation_designs | media/image27.png（新增） |
+| 图 6.1 成本构成与可负担样本数（F16，12-03） | make_extra_figs.py → fig_cost_structure | media/image28.png（新增） |
 | 图 4.5 GRM 收缩 vs c（12-02 时为 4.2） | make_extra_figs.py → fig_grm_shrink | 新增 |
 | 图 5.7 解析近似 r vs N（12-02 时为 5.4） | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
-| 图 6.1 分型策略流程 | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |
+| 图 6.2 分型策略流程（原 6.1） | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |
 
 Updates on 2026-12-03 (night task "textbook"):
 - 图 5.2 (`fig_h2_depth`, media/image2.png): y-axis label changed to plain text 名义遗传力估计值（REML）; same pixel size (1440×960).
@@ -70,3 +71,4 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 - 第五章新增图 5.1（F11），原 5.1–5.4 顺延为 5.2–5.5（renum.py，24 处）。
 - 第五章新增图 5.4（F13），原 5.4–5.5 顺延为 5.5–5.6（renum.py，15 处）。
 - 第五章新增图 5.5（F15），原 5.5–5.6 顺延为 5.6–5.7（renum.py，15 处）。F14 跳过（与图 5.7 同一公式、同一坐标）。tools/addsection.py 新增“b段号”用法，可插在表格之后。
+- 第六章新增图 6.1（F16），原 6.1 顺延为 6.2（renum.py，3 处）。

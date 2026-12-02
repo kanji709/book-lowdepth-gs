@@ -722,6 +722,36 @@ def fig_validation_designs():
     fig.text(0.5, 0.015, '浅灰：训练个体（有表型）；深灰：验证个体（预测时不使用其表型）（示意）', ha='center', fontsize=7)
     fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(f'{OUT}/fig_validation_designs.png'); plt.close(fig)
 
+
+def fig_cost_structure():
+    """第六章（F16）：本书预算模型（每样本成本 = 1 + 0.5d，相对单位；总预算 1,500）下的成本构成与可负担样本数，
+    与表 5.5、results.json budget 完全一致。"""
+    bud = res['budget']
+    ds = [b['depth'] for b in bud]
+    lib = np.ones(len(ds)); seq = np.array([0.5 * d for d in ds])
+    cost = np.array([b['cost_per_sample'] for b in bud]); n = [b['n_train'] for b in bud]
+    assert np.allclose(lib + seq, cost) and all(int(1500 // c) == k for c, k in zip(cost, n))
+    x = np.arange(len(ds)); labs = [f'{d:g}×' for d in ds]
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    ax = axs[0]
+    ax.bar(x, lib, 0.6, color='0.8', edgecolor='0', lw=0.5, label='建库等固定成本（1）')
+    ax.bar(x, seq, 0.6, bottom=lib, color='0.3', edgecolor='0', lw=0.5, label='测序成本（0.5 × 深度）')
+    for xi, c, sq in zip(x, cost, seq):
+        ax.text(xi, c + 0.15, f'{c:g}\n（测序 {sq / c:.0%}）', ha='center', fontsize=6.5)
+    ax.set_xticks(x); ax.set_xticklabels(labs); ax.set_xlabel('平均测序深度')
+    ax.set_ylabel('每样本成本（相对单位）'); ax.set_ylim(0, 11.5)
+    ax.legend(fontsize=6.8, loc='upper left'); ax.set_title('（a）每样本成本构成', fontsize=8.5)
+    ax = axs[1]
+    ax.bar(x, n, 0.6, color='0.5', edgecolor='0', lw=0.5)
+    for xi, k in zip(x, n):
+        ax.text(xi, k + 25, f'{k}', ha='center', fontsize=7)
+    ax.set_xticks(x); ax.set_xticklabels(labs); ax.set_xlabel('平均测序深度')
+    ax.set_ylabel('可负担的样本数（预算 1,500）'); ax.set_ylim(0, 1350)
+    ax.set_title('（b）固定预算下的训练群规模', fontsize=8.5)
+    for d, c, k in zip(ds, cost, n):
+        print(d, c, k, f'seq share {0.5 * d / c:.3f}')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_cost_structure.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
