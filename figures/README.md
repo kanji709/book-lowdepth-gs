@@ -27,6 +27,7 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 4.3 示例三种 GRM 热图（F7，12-03） | make_extra_figs.py → fig_toy_grm | media/image20.png（新增） |
 | 图 4.1 VanRaden GRM 计算步骤示意（F8，12-03） | make_extra_figs.py → fig_vanraden_flow | media/image21.png（新增） |
 | 图 4.2 特征值谱与正定性修正（F9，12-03，示例模拟） | make_extra_figs.py → fig_eig_bending | media/image22.png（新增） |
+| 图 4.6 GRM 尺度与名义遗传力（F10，12-03） | make_extra_figs.py → fig_grm_h2 | media/image23.png（新增） |
 | 图 4.5 GRM 收缩 vs c（12-02 时为 4.2） | make_extra_figs.py → fig_grm_shrink | 新增 |
 | 图 5.4 解析近似 r vs N | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
 | 图 6.1 分型策略流程 | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |

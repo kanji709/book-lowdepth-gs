@@ -570,6 +570,37 @@ def fig_eig_bending():
     axs[0].legend(fontsize=6.8, loc='upper right')
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_eig_bending.png'); plt.close(fig)
 
+
+def fig_grm_h2():
+    """第四章（F10）：GRM 尺度（对角元均值；非对角元对真实 GRM 的回归系数）与 REML 名义遗传力（results.json）。
+    参考曲线：若估计 GRM ≈ s·G，则名义遗传力 ≈ h²₀ / (h²₀ + (1 − h²₀)s)，h²₀ 取真实基因型下的 REML 估计 0.31。"""
+    gs = {(str(x['depth']), x['method']): x['h2'] for x in res['gs']}
+    h0 = gs[('true', '真实基因型')]
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True)
+    for ax, key, xl in [(axs[0], 'diag_mean', 'GRM 对角元均值'), (axs[1], 'off_slope', '非对角元对真实 GRM 的回归系数')]:
+        s_ = np.linspace(0.002, 1.05, 400)
+        ax.plot(s_, h0 / (h0 + (1 - h0) * s_), color='0.6', lw=1.0, ls=(0, (4, 3)), label='近似曲线（估计 GRM ≈ s·G）')
+        for m in ['硬判', '期望剂量', '深度校正GRM', 'LD填充']:
+            pts = [(x[key], gs[(str(x['depth']), m)], x['depth']) for x in res['grm'] if x['method'] == m]
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], ls='none', label=LAB[m],
+                    **{k: v for k, v in STY[m].items() if k != 'ls'}, ms=4.5)
+            if m == '期望剂量':
+                for xx, yy, dd in pts:
+                    ax.annotate(f'{float(dd):g}×', (xx, yy), xytext=(4, 3), textcoords='offset points', fontsize=6.5)
+        t = [x for x in res['grm'] if x['method'] == '真实基因型'][0]
+        ax.plot(t[key], h0, marker='*', color='0', ms=8, ls='none', label='真实基因型')
+        ax.axhline(res['meta']['H2'], color='0', lw=0.6, ls=':')
+        ax.set_xlabel(xl); ax.set_xlim(-0.02, 1.08); ax.set_ylim(0, 1.05)
+    axs[0].set_title('（a）', fontsize=8.5, loc='left'); axs[1].set_title('（b）', fontsize=8.5, loc='left')
+    axs[0].set_ylabel('REML 名义遗传力')
+    axs[1].legend(fontsize=6.5, loc='upper right')
+    for m in ['期望剂量', '深度校正GRM']:
+        for x in res['grm']:
+            if x['method'] == m:
+                s0 = x['off_slope']; print(m, x['depth'], round(x['diag_mean'], 3), round(s0, 3), gs[(str(x['depth']), m)],
+                                           round(h0 / (h0 + (1 - h0) * x['diag_mean']), 3), round(h0 / (h0 + (1 - h0) * s0), 3))
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_grm_h2.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
