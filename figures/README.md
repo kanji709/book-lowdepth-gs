@@ -31,6 +31,7 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 5.1 GBLUP 流程示意（F11，12-03） | make_extra_figs.py → fig_gblup_flow | media/image24.png（新增） |
 | 图 5.4 GEBV 回归系数（离散度）随深度（F13，12-03） | make_extra_figs.py → fig_gs_slope | media/image25.png（新增） |
 | 图 5.5 每年选择响应 vs r、L（F15，12-03） | make_extra_figs.py → fig_gain_vs_r | media/image26.png（新增） |
+| 图 5.8 验证方案示意（F12，12-03） | make_extra_figs.py → fig_validation_designs | media/image27.png（新增） |
 | 图 4.5 GRM 收缩 vs c（12-02 时为 4.2） | make_extra_figs.py → fig_grm_shrink | 新增 |
 | 图 5.7 解析近似 r vs N（12-02 时为 5.4） | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
 | 图 6.1 分型策略流程 | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |

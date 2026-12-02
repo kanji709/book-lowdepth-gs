@@ -684,6 +684,44 @@ def fig_gain_vs_r():
     ax.legend(fontsize=7.5, loc='upper left', title=f'i = {i_:.3f}（留种 10%），$\\sigma_A$ = 1', title_fontsize=7)
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_gain_vs_r.png'); plt.close(fig)
 
+
+def fig_validation_designs():
+    """第五章（F12）：随机 k 折交叉验证与前瞻式（世代）验证示意，内容据第五章第三节“补充七”（1）。示意，无数据。"""
+    from matplotlib.patches import Rectangle
+    rng = np.random.default_rng(20261203)
+    n, k = 25, 5
+    fold = rng.permutation(np.repeat(np.arange(k), n // k))
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.2), gridspec_kw=dict(width_ratios=[1.15, 1]))
+    ax = axs[0]
+    for r in range(k):
+        for j in range(n):
+            val = fold[j] == r
+            ax.add_patch(Rectangle((j, k - 1 - r), 0.9, 0.8, fc='0.15' if val else '0.85', ec='0.5', lw=0.3))
+        ax.text(-0.6, k - 1 - r + 0.4, f'第 {r + 1} 轮', ha='right', va='center', fontsize=7)
+    ax.set_xlim(-4.2, n + 0.2); ax.set_ylim(-1.6, k + 0.4); ax.axis('off')
+    ax.text(n / 2, k + 0.15, '个体（随机分为 5 份）', ha='center', fontsize=7.5)
+    ax.text(n / 2, -0.9, '各轮准确度取平均；验证个体的同胞、亲本常在训练群中', ha='center', fontsize=6.8, color='0.25')
+    ax.set_title('（a）随机 5 折交叉验证', fontsize=8.5)
+    ax = axs[1]
+    gens = [('G0', 6), ('G1', 8), ('G2', 8), ('G3（候选）', 8)]
+    y0 = 3.6
+    for gi, (g, m) in enumerate(gens):
+        y = y0 - gi * 1.05
+        for j in range(m):
+            fc = '0.85' if gi < 3 else '0.15'
+            ax.add_patch(Rectangle((j, y), 0.9, 0.75, fc=fc, ec='0.5', lw=0.3))
+        ax.text(-0.4, y + 0.37, g, ha='right', va='center', fontsize=7)
+    ax.annotate('', xy=(11.0, y0 - 3 * 1.05 + 0.2), xytext=(11.0, y0 + 0.6), arrowprops=dict(arrowstyle='->', lw=0.9))
+    ax.text(11.2, y0 - 1.2, '时间\n（世代）', fontsize=7, va='center')
+    ax.plot([-0.2, 8.2], [y0 - 2 * 1.05 - 0.15] * 2, color='0', lw=0.9, ls='--')
+    ax.text(8.4, y0 - 2 * 1.05 - 0.15, '训练截止点', ha='left', va='center', fontsize=6.8)
+    ax.text(4.0, -0.9, '用截止点之前的个体与表型训练，预测之后出生的个体，\n待其获得表型或后裔成绩后计算准确度', ha='center',
+            fontsize=6.8, color='0.25')
+    ax.set_xlim(-2.6, 12.6); ax.set_ylim(-1.6, 4.8); ax.axis('off')
+    ax.set_title('（b）前瞻式（世代）验证', fontsize=8.5)
+    fig.text(0.5, 0.015, '浅灰：训练个体（有表型）；深灰：验证个体（预测时不使用其表型）（示意）', ha='center', fontsize=7)
+    fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(f'{OUT}/fig_validation_designs.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
