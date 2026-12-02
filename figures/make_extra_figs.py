@@ -81,6 +81,27 @@ def fig_mme_toy():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_mme_toy.png'); plt.close(fig)
 
 
+def fig_truncation():
+    """附录二.6（F21）：标准正态分布上的截断选择（留种比例 10%），标出截断点、选择差 S 与选择强度 i。"""
+    from math import erf, sqrt, pi
+    x = np.linspace(-3.5, 3.5, 701)
+    f = np.exp(-x ** 2 / 2) / sqrt(2 * pi)
+    t = 1.2816  # 上侧 10% 截断点
+    i = float(np.exp(-t ** 2 / 2) / sqrt(2 * pi) / 0.10)
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    ax.plot(x, f, color='0', lw=1.2)
+    ax.fill_between(x[x >= t], f[x >= t], color='0.6')
+    ax.axvline(0, color='0.4', lw=0.8, ls='--'); ax.axvline(t, color='0.4', lw=0.8, ls=':')
+    ax.axvline(i, color='0', lw=1.0)
+    ax.annotate('', xy=(i, 0.30), xytext=(0, 0.30), arrowprops=dict(arrowstyle='<->', lw=0.8))
+    ax.text(i / 2, 0.315, '$S = i\\sigma_P$' + f'（i ≈ {i:.3f}）', ha='center', fontsize=7.5)
+    ax.text(2.0, 0.19, f'截断点 {t:.2f}\n留种比例 10%（阴影）', fontsize=7)
+    ax.text(0.05, 0.02, '群体均值', fontsize=7); ax.text(i + 0.06, 0.40, '入选个体均值', fontsize=7)
+    ax.set_xlabel('表型（以 $\\sigma_P$ 为单位，相对群体均值）'); ax.set_ylabel('概率密度')
+    ax.set_ylim(0, 0.45); ax.set_xlim(-3.5, 3.5)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_truncation.png'); plt.close(fig)
+
+
 def fig_callrate_poisson():
     rows = [r for r in res['imp'] if r['method'] == '硬判']
     fig, ax = plt.subplots(figsize=(4.8, 3.2))
