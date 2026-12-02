@@ -123,6 +123,19 @@ def fig_single_locus(p=0.6, a=1.0, d=0.5):
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_single_locus.png'); plt.close(fig)
 
 
+def fig_ld_theory():
+    """附录二.7（F23）：E[r²] ≈ 1/(1 + 4N_e c) 随物理距离的变化（示意：假设 1 cM/Mb，c 取 Morgan）。"""
+    kb = np.logspace(0, 4, 300)            # 1 kb – 10 Mb
+    c = kb / 1000 * 0.01                    # 假设 1 cM/Mb
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    for ne, ls, col in ((50, '-', '0.0'), (100, '--', '0.35'), (500, '-.', '0.6')):
+        ax.plot(kb, 1 / (1 + 4 * ne * c), color=col, ls=ls, lw=1.2, label=f'$N_e$ = {ne}')
+    ax.set_xscale('log'); ax.set_xticks([1, 10, 100, 1000, 10000]); ax.set_xticklabels(['1', '10', '100', '1,000', '10,000'])
+    ax.set_xlabel('两位点间物理距离（kb；示意：假设 1 cM/Mb）'); ax.set_ylabel('期望 $r^2$')
+    ax.set_ylim(0, 1.02); ax.legend(fontsize=7.5, loc='upper right')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_ld_theory.png'); plt.close(fig)
+
+
 def fig_callrate_poisson():
     rows = [r for r in res['imp'] if r['method'] == '硬判']
     fig, ax = plt.subplots(figsize=(4.8, 3.2))
