@@ -643,6 +643,21 @@ def fig_gblup_flow():
     ax.text(5.0, 0.1, '实线框：GBLUP 计算步骤；虚线框：低深度测序带来的问题及其处理（示意）', ha='center', fontsize=7)
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_gblup_flow.png'); plt.close(fig)
 
+
+def fig_gs_slope():
+    """第五章（F13）：真实育种值对 GEBV 的回归系数（离散度）随深度的变化（results.json gs slope）。"""
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    for m in ['硬判', '期望剂量', '深度校正GRM', 'LD填充']:
+        x, y = series(res['gs'], m, 'slope')
+        ax.plot(x, y, label=LAB[m], lw=1.2, ms=4, **STY[m])
+        print(m, ' '.join(f'{a:g}:{b:.3f}' for a, b in zip(x, y)))
+    ax.axhline(1.0, color='0', lw=0.8, ls=(0, (4, 3)))
+    ax.text(0.52, 1.03, '理想值 1（真实基因型 1.00）', fontsize=7)
+    ax.text(16, 0.42, '< 1：GEBV 离散度过大\n> 1：GEBV 离散度过小', fontsize=7, ha='right', va='bottom', color='0.3')
+    logx(ax); ax.set_ylabel('真实育种值对 GEBV 的回归系数'); ax.set_ylim(0.4, 1.15)
+    ax.legend(fontsize=7, loc='lower center', bbox_to_anchor=(0.62, 0.12))
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_gs_slope.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
