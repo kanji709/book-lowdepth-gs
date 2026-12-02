@@ -484,6 +484,38 @@ def fig_toy_grm():
     cb.ax.tick_params(labelsize=7); cb.set_label('关系系数', fontsize=8)
     fig.savefig(f'{OUT}/fig_toy_grm.png', bbox_inches='tight'); plt.close(fig)
 
+
+def fig_vanraden_flow():
+    """第四章（F8）：VanRaden GRM 计算步骤与低深度不确定性进入各步的位置（示意，据第四章第三、五节与第三章第四节）。"""
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 5.4); ax.axis('off')
+
+    def box(x, y, w, h, text, fc='white', fs=7.5, ls='-'):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle='round,pad=0.02,rounding_size=0.1',
+                                    fc=fc, ec='0', lw=0.9, ls=ls))
+        ax.text(x, y, text, ha='center', va='center', fontsize=fs, linespacing=1.35)
+
+    def arrow(x0, y0, x1, y1, ls='-', color='0'):
+        ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', lw=0.9, color=color, ls=ls))
+
+    xs = [1.2, 3.7, 6.2, 8.7]; W = 2.15; yt = 4.3; yb = 1.75
+    box(xs[0], yt, W, 1.0, '①基因型（剂量）矩阵\nM：n × m，取值 0～2', fc='0.9')
+    box(xs[1], yt, W, 1.0, '②估计等位基因频率\n$p_j$', fc='0.9')
+    box(xs[2], yt, W, 1.0, '③中心化\nZ = M − 2p', fc='0.9')
+    box(xs[3], yt, W, 1.0, '④构建 GRM\n\n$G = ZZ^{\\prime}\\,/\\,\\Sigma_j\\, 2p_j(1-p_j)$', fc='0.9', fs=7.5)
+    for a, b in zip(xs[:-1], xs[1:]):
+        arrow(a + W / 2, yt, b - W / 2, yt)
+    notes = ['无读段位点缺失；硬判把\n只测到一个等位基因的\n杂合子判为纯合；期望剂量\n向 2p 收缩（第三章图 3.5）',
+             '低深度下 $p_j$ 需由基因型\n似然经 EM 估计\n（第三章第四节），\n估计误差进入中心化',
+             '无读段位点以 2p 代入，\n中心化后为 0，\n对内积没有贡献',
+             '分母按全部位点计算：\n对角元约压缩为 c 倍、\n非对角元约为 c² 倍\n（c 为检出率，本章第五节）']
+    for x, t in zip(xs, notes):
+        box(x, yb, W, 1.75, t, fs=6.8, ls='--')
+        arrow(x, yb + 0.875, x, yt - 0.5, ls=(0, (3, 2)), color='0.35')
+    ax.text(5.0, 0.35, '实线框：计算步骤；虚线框：低深度不确定性进入该步骤的方式（示意）', ha='center', fontsize=7)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_vanraden_flow.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
