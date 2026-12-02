@@ -61,6 +61,26 @@ def fig_hwe():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_hwe.png'); plt.close(fig)
 
 
+def fig_mme_toy():
+    """附录二.4（F24）：二.4 算例的表型离差与 BLUP 育种值（示例数据），显示收缩与信息传递。"""
+    sys.path.insert(0, HERE)
+    import worked_examples as w
+    r = w.b4()
+    ids = np.arange(1, 5)
+    dev = [np.nan] + [w.Y_B4[i] - r['mu'] for i in (2, 3, 4)]
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    ax.bar(ids - 0.18, np.nan_to_num(dev), 0.36, color='0.75', edgecolor='0.3', lw=0.6, label='表型离差 y − μ̂')
+    ax.bar(ids + 0.18, r['u'], 0.36, color='0.25', label='BLUP 育种值 û（h² = 0.3）')
+    ax.axhline(0, color='0', lw=0.8)
+    ax.text(1 - 0.18, 0.03, '无记录', ha='center', fontsize=7)
+    for i, u in zip(ids, r['u']):
+        ax.text(i + 0.18, u + (0.03 if u >= 0 else -0.08), f'{u:.2f}', ha='center', fontsize=7)
+    ax.set_xticks(ids); ax.set_xticklabels([f'个体 {i}' for i in ids])
+    ax.set_ylabel('离差或预测值'); ax.set_ylim(-1.15, 1.0)
+    ax.legend(fontsize=7.5, loc='lower right')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_mme_toy.png'); plt.close(fig)
+
+
 def fig_callrate_poisson():
     rows = [r for r in res['imp'] if r['method'] == '硬判']
     fig, ax = plt.subplots(figsize=(4.8, 3.2))

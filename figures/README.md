@@ -42,4 +42,5 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 
 | Appendix figures (附图, no chapter renumbering) | Source | Media |
 |---|---|---|
-| 附图 2-1 HWE 基因型频率（附录二.7） | make_extra_figs.py → fig_hwe | media/image10.png（新增） |
+| 附图 2-2 HWE 基因型频率（附录二.7） | make_extra_figs.py → fig_hwe | media/image10.png（新增） |
+| 附图 2-1 MME 算例表型离差与 BLUP（附录二.4） | make_extra_figs.py → fig_mme_toy | media 新增 |
