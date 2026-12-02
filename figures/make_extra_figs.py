@@ -379,6 +379,45 @@ def fig_hmm_mosaic():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_hmm_mosaic.png'); plt.close(fig)
 
 
+
+def fig_imp_workflow():
+    """第三章（F4）：低深度测序分型与填充流程示意，仅含第三章第二节（各软件与“软件选择与参数设置建议”）描述的步骤。"""
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(7.2, 4.0))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 5.6); ax.axis('off')
+
+    def box(x, y, w, h, text, fc='white', fs=7.5, ls='-'):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle='round,pad=0.02,rounding_size=0.1',
+                                    fc=fc, ec='0', lw=0.9, ls=ls))
+        ax.text(x, y, text, ha='center', va='center', fontsize=fs, linespacing=1.35)
+
+    def arrow(x0, y0, x1, y1, ls='-'):
+        ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', lw=0.9, color='0', ls=ls))
+
+    W, H = 2.1, 1.0
+    xs = [1.2, 3.65, 6.1, 8.55]
+    yt, yb = 2.95, 0.75
+    box(xs[0], yt, W, H, '①低深度测序\n读段（FASTQ）')
+    box(xs[1], yt, W, H, '②比对到参考基因组\n（BAM）')
+    box(xs[2], yt, W, H, '③在候选位点计算\n基因型似然 GL')
+    box(xs[3], yt, W, H + 0.15, '④HMM 填充\n（Beagle、IMPUTE、\nGLIMPSE 等）', fc='0.88')
+    box(xs[3], 4.85, W + 0.2, 0.95, '参考面板：高深度测序个体\n→ 相位推断 → 单倍型库', fc='0.95')
+    box(xs[1] + 1.2, 4.85, 3.0, 0.95, '无参考面板时：STITCH 等方法\n在样本自身中估计始祖单倍型', fs=7, ls='--')
+    box(xs[3], yb, W, H, '⑤输出 GP、期望剂量\n与 INFO / r² 等指标', fc='0.88')
+    box(xs[2], yb, W, H, '⑥位点过滤\n（INFO 或 r² 阈值）')
+    box(xs[1], yb, W, H, '⑦以期望剂量构建 GRM\n（第四章）')
+    box(xs[0], yb, W, H, '⑧GBLUP 等预测\n（第五章）')
+    for a, b in zip(xs[:-1], xs[1:]):
+        arrow(a + W / 2, yt, b - W / 2, yt)
+    arrow(xs[3], 4.37, xs[3], yt + (H + 0.15) / 2)
+    arrow(xs[1] + 1.2 + 1.5, 4.85 - 0.3, xs[3] - W / 2, yt + 0.35, ls='--')
+    arrow(xs[3], yt - (H + 0.15) / 2, xs[3], yb + H / 2)
+    for a, b in zip(xs[::-1][:-1], xs[::-1][1:]):
+        arrow(a - W / 2, yb, b + W / 2, yb)
+    ax.text(xs[3] + 1.1, (yt + yb) / 2 + 0.05, '参数：有效群体大小\n/ 重组强度，宜在\n本群体预实验调参', fontsize=6.5,
+            ha='left', va='center', color='0.25')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_imp_workflow.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:

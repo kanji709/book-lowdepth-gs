@@ -2,9 +2,9 @@
 
 | Manuscript caption | Source script / function | Media file in manuscript/word/media |
 |---|---|---|
-| 图 3.2 填充精度（原 3.1） | 模拟案例_SimGBS/figs.py → fig_imp_depth | claude_fig1.png |
-| 图 3.4 MAF 分层（原 3.3） | figs.py → fig_imp_maf | claude_fig2.png |
-| 图 3.5 参考面板规模（原 3.4） | figs.py → fig_imp_ref | claude_fig3.png |
+| 图 3.3 填充精度（原 3.1） | 模拟案例_SimGBS/figs.py → fig_imp_depth | claude_fig1.png |
+| 图 3.5 MAF 分层（原 3.2） | figs.py → fig_imp_maf | claude_fig2.png |
+| 图 3.6 参考面板规模（原 3.3） | figs.py → fig_imp_ref | claude_fig3.png |
 | 图 4.1 GRM 对角元/非对角元 | figs.py → fig_grm | claude_fig4.png |
 | 图 5.1 GBLUP 准确度 | figs.py → fig_gs_depth | claude_fig5.png |
 | 图 5.2 固定预算 | figs.py → fig_budget | claude_fig6.png |
@@ -15,13 +15,14 @@
 New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in `figures/out/`
 (agent appends rows below).
 | 图 5.2 名义遗传力随深度 | figures/make_extra_figs.py → fig_h2_depth | 新增（out/fig_h2_depth.png） |
-| 图 3.3 检出率 vs 泊松（原 3.2） | make_extra_figs.py → fig_callrate_poisson | 新增 |
-| 图 3.6 LD 衰减（原 3.5） | make_extra_figs.py → fig_ld_decay | 新增 |
+| 图 3.4 检出率 vs 泊松（12-02 时为 3.2） | make_extra_figs.py → fig_callrate_poisson | 新增 |
+| 图 3.7 LD 衰减（12-02 时为 3.5） | make_extra_figs.py → fig_ld_decay | 新增 |
 | 图 2.16 后验概率 vs 读段（原 2.14） | make_extra_figs.py → fig_posterior_reads | 新增（本章 GL/GP 一节在第二章，不是第三章） |
 | 图 2.14 杂合漏检概率（原 2.13） | make_extra_figs.py → fig_het_undercall | 新增（插在图 2.12 之后） |
 | 图 2.13 泊松读段数分布（F1，12-03） | make_extra_figs.py → fig_read_poisson | media/image15.png（新增） |
 | 图 2.15 杂合子读段二项分布（F2，12-03） | make_extra_figs.py → fig_het_binom | media/image16.png（新增） |
 | 图 3.1 参考单倍型 HMM 镶嵌示意（F3，12-03） | make_extra_figs.py → fig_hmm_mosaic | media/image17.png（新增） |
+| 图 3.2 分型与填充流程（F4，12-03） | make_extra_figs.py → fig_imp_workflow | media/image18.png（新增） |
 | 图 4.2 GRM 收缩 vs c | make_extra_figs.py → fig_grm_shrink | 新增 |
 | 图 5.4 解析近似 r vs N | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
 | 图 6.1 分型策略流程 | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |
@@ -52,3 +53,4 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 | 附图 2-5 LD 理论衰减（附录二.7） | make_extra_figs.py → fig_ld_theory | media 新增 |
 
 - 2026-12-03 08:10 起：第三章新增图 3.1（F3），原图 3.1–3.5 顺延为 3.2–3.6（用 tools/renum.py 全书替换，22 处）。上表“原”字标注为旧号。
+- 随后第三章再新增图 3.2（F4），原 3.2–3.6 再顺延为 3.3–3.7（renum.py，22 处）。
