@@ -102,6 +102,27 @@ def fig_truncation():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_truncation.png'); plt.close(fig)
 
 
+def fig_single_locus(p=0.6, a=1.0, d=0.5):
+    """附录二.1（F19）：基因型值对 A1 拷贝数的加权回归，斜率为平均效应 α（示例：p = 0.6，a = 1，d = 0.5）。"""
+    q = 1 - p
+    x = np.array([0, 1, 2]); g = np.array([-a, d, a]); w = np.array([q * q, 2 * p * q, p * p])
+    M = a * (p - q) + 2 * p * q * d; alpha = a + d * (q - p)
+    line = M + alpha * (x - 2 * p)
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    xx = np.linspace(-0.2, 2.2, 50)
+    ax.plot(xx, M + alpha * (xx - 2 * p), color='0.3', lw=1.0, ls='--', label=f'回归线：斜率 α = {alpha:.2f}')
+    ax.scatter(x, g, s=w * 600, color='0.2', zorder=3, label='基因型值（点的大小∝频率）')
+    for xi, gi, li in zip(x, g, line):
+        ax.plot([xi, xi], [li, gi], color='0.6', lw=1.0)
+        ax.text(xi - 0.08, (gi + li) / 2, f'{gi - li:+.2f}', fontsize=7, color='0.35', ha='right')
+    ax.scatter([2 * p], [M], marker='x', color='0', zorder=4)
+    ax.text(2 * p + 0.05, M - 0.12, f'(2p, M) = ({2 * p:.1f}, {M:.2f})', fontsize=7)
+    ax.set_xticks(x); ax.set_xticklabels(['$A_2A_2$（x = 0）', '$A_1A_2$（x = 1）', '$A_1A_1$（x = 2）'])
+    ax.set_xlabel('基因型（$A_1$ 拷贝数 x）'); ax.set_ylabel('基因型值')
+    ax.set_ylim(-1.4, 1.4); ax.legend(fontsize=7, loc='upper left', markerscale=0.4)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_single_locus.png'); plt.close(fig)
+
+
 def fig_callrate_poisson():
     rows = [r for r in res['imp'] if r['method'] == '硬判']
     fig, ax = plt.subplots(figsize=(4.8, 3.2))
