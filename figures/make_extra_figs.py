@@ -316,6 +316,26 @@ def fig_read_poisson():
     ax.legend(fontsize=7.5, loc='upper right')
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_read_poisson.png'); plt.close(fig)
 
+
+def fig_het_binom():
+    """第二章（F2）：真实杂合子在 n 条读段中出现 k 条非参考等位基因读段的二项分布（p = 0.5，忽略测序错误）。"""
+    from scipy.stats import binom
+    ns = [2, 5, 10, 20]
+    fig, axs = plt.subplots(1, 4, figsize=(7.2, 2.6), sharey=True)
+    for ax, n in zip(axs, ns):
+        k = np.arange(n + 1); pk = binom.pmf(k, n, 0.5)
+        cols = ['0.1' if (x == 0 or x == n) else '0.65' for x in k]
+        ax.bar(k, pk, color=cols, edgecolor='0', lw=0.4, width=0.8)
+        pend = 2 * 0.5 ** n
+        print(f'n={n}: P(k=0 or k=n)={pend:.3g}; pmf=' + ' '.join(f'{x:.3f}' for x in pk))
+        txt = f'{pend:.2f}' if pend >= 0.01 else (f'{pend:.3f}' if pend >= 0.001 else r'约 $1.9\times10^{-6}$')
+        ax.set_title(f'n = {n}', fontsize=9)
+        ax.text(0.5, 0.97, f'只见一种等位基因：\n{txt}', transform=ax.transAxes, ha='center', va='top', fontsize=7)
+        ax.set_xticks(list(range(n + 1)) if n <= 5 else [0, n // 2, n])
+        ax.set_xlabel('非参考等位基因读段数 k', fontsize=8)
+    axs[0].set_ylabel('概率'); axs[0].set_ylim(0, 0.7)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_het_binom.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:

@@ -17,9 +17,10 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 5.2 名义遗传力随深度 | figures/make_extra_figs.py → fig_h2_depth | 新增（out/fig_h2_depth.png） |
 | 图 3.2 检出率 vs 泊松 | make_extra_figs.py → fig_callrate_poisson | 新增 |
 | 图 3.5 LD 衰减 | make_extra_figs.py → fig_ld_decay | 新增 |
-| 图 2.15 后验概率 vs 读段（原 2.14） | make_extra_figs.py → fig_posterior_reads | 新增（本章 GL/GP 一节在第二章，不是第三章） |
+| 图 2.16 后验概率 vs 读段（原 2.14） | make_extra_figs.py → fig_posterior_reads | 新增（本章 GL/GP 一节在第二章，不是第三章） |
 | 图 2.14 杂合漏检概率（原 2.13） | make_extra_figs.py → fig_het_undercall | 新增（插在图 2.12 之后） |
 | 图 2.13 泊松读段数分布（F1，12-03） | make_extra_figs.py → fig_read_poisson | media/image15.png（新增） |
+| 图 2.15 杂合子读段二项分布（F2，12-03） | make_extra_figs.py → fig_het_binom | media/image16.png（新增） |
 | 图 4.2 GRM 收缩 vs c | make_extra_figs.py → fig_grm_shrink | 新增 |
 | 图 5.4 解析近似 r vs N | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
 | 图 6.1 分型策略流程 | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |
