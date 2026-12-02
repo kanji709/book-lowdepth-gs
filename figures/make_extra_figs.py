@@ -516,6 +516,60 @@ def fig_vanraden_flow():
     ax.text(5.0, 0.35, '实线框：计算步骤；虚线框：低深度不确定性进入该步骤的方式（示意）', ha='center', fontsize=7)
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_vanraden_flow.png'); plt.close(fig)
 
+
+def kgd_grm(a, k, p):
+    """KGD 式深度校正 GRM（与 worked_examples.d2 的写法一致，向量化）：
+    非对角元只用两人都有读段的位点；对角元只用 k ≥ 2 的位点并减去 x(2 − x)/(k − 1)。"""
+    obs = k > 0
+    x = np.where(obs, 2 * a / np.maximum(k, 1), 0.0)
+    z = np.where(obs, x - 2 * p, 0.0)
+    v = 2 * p * (1 - p)
+    num = z @ z.T
+    den = obs.astype(float) @ (obs * v).T
+    G = num / np.where(den > 0, den, np.nan)
+    ok2 = k >= 2
+    dnum = np.where(ok2, (x - 2 * p) ** 2 - x * (2 - x) / np.maximum(k - 1, 1), 0.0).sum(1)
+    dden = (ok2 * v).sum(1)
+    G[np.diag_indices_from(G)] = dnum / dden
+    return G
+
+
+def fig_eig_bending():
+    """第四章（F9）：示例模拟（固定种子，60 个体 × 300 SNP，平均深度 1× 的泊松读段，无亲缘结构）的
+    KGD 式 GRM 特征值谱，以及特征值截断、加常数 G + εI、与单位阵混合 (1 − w)G + wI 后的谱。非 SimGBS 结果。"""
+    rng = np.random.default_rng(20261203)
+    n, m, d = 60, 300, 1.0
+    p = rng.uniform(0.1, 0.9, m)
+    g = rng.binomial(2, p, size=(n, m))
+    k = rng.poisson(d, size=(n, m))
+    a = rng.binomial(k, g / 2)
+    G = kgd_grm(a, k, p)
+    G = (G + G.T) / 2
+    lam, U = np.linalg.eigh(G)
+    eps = 1e-3
+    Gt = U @ np.diag(np.maximum(lam, eps)) @ U.T
+    shift = -lam.min() + 0.01
+    w = 0.3
+    variants = [(lam, '原始（KGD 式）', dict(color='0', ls='-', marker='o', ms=2.5)),
+                (np.linalg.eigvalsh(Gt), f'特征值截断（下限 {eps:g}）', dict(color='0.5', ls='--', marker='s', ms=2.5)),
+                (np.linalg.eigvalsh(G + shift * np.eye(n)), f'G + εI（ε = {shift:.2f}）', dict(color='0.3', ls=':', marker='^', ms=2.5)),
+                (np.linalg.eigvalsh((1 - w) * G + w * np.eye(n)), f'(1 − w)G + wI（w = {w}）', dict(color='0.65', ls='-.', marker='D', ms=2.5))]
+    print(f'diag mean {np.diag(G).mean():.3f}; neg eigen {int((lam < 0).sum())}/{n}; min {lam.min():.3f}; max {lam.max():.3f}')
+    for v, lab, _ in variants:
+        print(f'{lab}: min {v.min():.3f}, max {v.max():.3f}, n_neg {int((v < 0).sum())}')
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    for v, lab, st in variants:
+        vs = np.sort(v)[::-1]
+        axs[0].plot(np.arange(1, n + 1), vs, lw=1, label=lab, **st)
+        axs[1].plot(np.arange(1, n + 1), vs, lw=1, **st)
+    for ax in axs:
+        ax.axhline(0, color='0', lw=0.6)
+        ax.set_xlabel('特征值序号（由大到小）')
+    axs[0].set_ylabel('特征值'); axs[0].set_title('（a）全部特征值', fontsize=8.5)
+    axs[1].set_xlim(30.5, n + 0.5); axs[1].set_ylim(lam.min() - 0.1, 1.2); axs[1].set_title('（b）后 30 个特征值（放大）', fontsize=8.5)
+    axs[0].legend(fontsize=6.8, loc='upper right')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_eig_bending.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
