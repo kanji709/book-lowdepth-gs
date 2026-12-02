@@ -418,6 +418,44 @@ def fig_imp_workflow():
             ha='left', va='center', color='0.25')
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_imp_workflow.png'); plt.close(fig)
 
+
+def fig_dosage_het():
+    """第三章（F6）：真实杂合子（真实剂量 1）的期望剂量 E[剂量 | 读段] 的分布。
+    读段数 ~ 泊松(d)，每条读段等概率来自两个等位基因（生成时忽略测序错误）；
+    后验按第二章模型（Pe = 0.001，HWE 先验，p 为所计等位基因 A 的频率），剂量 = 2P(AA) + P(Aa)。闭式枚举，无随机数。"""
+    from scipy.stats import poisson, binom
+    fig, axs = plt.subplots(2, 2, figsize=(7.2, 4.6), sharex=True, sharey=True)
+    for r, d in enumerate([1, 4]):
+        for c, p in enumerate([0.5, 0.2]):
+            ax = axs[r, c]
+            vals, probs = [], []
+            for n in range(0, 41):
+                pn = poisson.pmf(n, d)
+                for k in range(n + 1):
+                    post = posterior(k, n - k, p=p)
+                    vals.append(2 * post[0] + post[1]); probs.append(pn * binom.pmf(k, n, 0.5))
+            vals, probs = np.array(vals), np.array(probs)
+            bins = np.linspace(-0.025, 2.025, 42)
+            h, _ = np.histogram(vals, bins=bins, weights=probs)
+            ax.bar(bins[:-1] + 0.025, h, width=0.045, color='0.45', edgecolor='0', lw=0.3)
+            m = float((vals * probs).sum() / probs.sum())
+            sd = float(np.sqrt(((vals - m) ** 2 * probs).sum() / probs.sum()))
+            p0 = poisson.pmf(0, d)
+            print(f'd={d} p={p}: mean E[dose]={m:.3f}, sd={sd:.3f}, P(no reads)={p0:.3f}, mass within 0.1 of 1: '
+                  f'{probs[np.abs(vals - 1) < 0.1].sum():.3f}')
+            ax.axvline(1, color='0', lw=0.9, ls='-')
+            ax.axvline(2 * p, color='0', lw=0.9, ls='--')
+            ax.set_title(f'平均深度 {d}×，p = {p}', fontsize=8.5)
+            ax.text(0.97, 0.95, f'均值 {m:.2f}，标准差 {sd:.2f}', transform=ax.transAxes, fontsize=7, va='top', ha='right')
+            ax.set_ylim(0, 0.88)
+    for ax in axs[1]:
+        ax.set_xlabel('期望剂量 E[剂量 | 读段]（计数等位基因 A）')
+    for ax in axs[:, 0]:
+        ax.set_ylabel('概率')
+    axs[0, 1].text(0.97, 0.80, '实线：真实剂量 1\n虚线：群体均值 2p', transform=axs[0, 1].transAxes, fontsize=7,
+                   ha='right', va='top')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_dosage_het.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
