@@ -601,6 +601,48 @@ def fig_grm_h2():
                                            round(h0 / (h0 + (1 - h0) * x['diag_mean']), 3), round(h0 / (h0 + (1 - h0) * s0), 3))
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_grm_h2.png'); plt.close(fig)
 
+
+def _flow_helpers(ax):
+    from matplotlib.patches import FancyBboxPatch
+
+    def box(x, y, w, h, text, fc='white', fs=7.5, ls='-'):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle='round,pad=0.02,rounding_size=0.1',
+                                    fc=fc, ec='0', lw=0.9, ls=ls))
+        ax.text(x, y, text, ha='center', va='center', fontsize=fs, linespacing=1.35)
+
+    def arrow(x0, y0, x1, y1, ls='-', color='0'):
+        ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', lw=0.9, color=color, ls=ls))
+    return box, arrow
+
+
+def fig_gblup_flow():
+    """第五章（F11）：GBLUP 流程示意（参考群体 → G → REML/MME → 候选个体 GEBV），虚线框标出低深度测序进入之处。"""
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 6.0); ax.axis('off')
+    box, arrow = _flow_helpers(ax)
+    box(1.35, 4.5, 2.4, 1.0, '参考群体\n基因型 + 表型 y', fc='0.88')
+    box(1.35, 1.5, 2.4, 1.0, '候选群体\n只有基因型', fc='0.88')
+    box(4.2, 3.0, 2.0, 1.1, '构建 G\n（参考 + 候选\n联合计算）', fc='0.88')
+    box(6.55, 4.5, 2.0, 0.95, 'REML 估计\n$\\sigma^2_A$、$\\sigma^2_e$', fc='0.88')
+    box(6.55, 3.0, 2.0, 0.95, '求解 MME\n得 û（参考）', fc='0.88')
+    box(8.85, 3.0, 2.0, 1.1, '候选个体 GEBV\n$\\hat{u}_c = G_{cp}G_{pp}^{-1}\\hat{u}_p$\n→ 按 GEBV 选择', fc='0.88', fs=7)
+    arrow(2.55, 4.3, 3.2, 3.35); arrow(2.55, 1.7, 3.2, 2.65)
+    arrow(5.2, 3.3, 5.55, 4.3); arrow(5.2, 3.0, 5.55, 3.0)
+    arrow(6.55, 4.02, 6.55, 3.48); arrow(7.55, 3.0, 7.85, 3.0)
+    ax.annotate('', xy=(5.55, 4.6), xytext=(2.55, 4.75), arrowprops=dict(arrowstyle='->', lw=0.9, color='0',
+                                                                       connectionstyle='arc3,rad=-0.15'))
+    ax.text(4.0, 5.15, '表型 y', fontsize=7, ha='center')
+    box(1.35, 3.0, 2.5, 0.95, '低深度测序 → GL → 填充\n→ 期望剂量（第二、三章）', fs=6.8, ls='--')
+    arrow(1.35, 3.48, 1.35, 3.98, ls=(0, (3, 2)), color='0.35'); arrow(1.35, 2.52, 1.35, 2.02, ls=(0, (3, 2)), color='0.35')
+    box(4.2, 1.1, 2.3, 1.05, 'G 的尺度压缩、噪声与\n不正定：再缩放、特征值\n修正（第四章）', fs=6.8, ls='--')
+    arrow(4.2, 1.63, 4.2, 2.45, ls=(0, (3, 2)), color='0.35')
+    box(8.85, 4.5, 2.0, 0.85, '名义遗传力偏差\n（第四章图 4.6）', fs=6.8, ls='--')
+    arrow(7.85, 4.5, 7.55, 4.5, ls=(0, (3, 2)), color='0.35')
+    box(8.85, 1.1, 2.1, 1.05, '准确度与离散度\n须按实际分型方式\n验证（本章第三节）', fs=6.8, ls='--')
+    arrow(8.85, 1.63, 8.85, 2.45, ls=(0, (3, 2)), color='0.35')
+    ax.text(5.0, 0.1, '实线框：GBLUP 计算步骤；虚线框：低深度测序带来的问题及其处理（示意）', ha='center', fontsize=7)
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_gblup_flow.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:

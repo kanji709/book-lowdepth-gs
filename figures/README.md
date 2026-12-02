@@ -6,15 +6,15 @@
 | 图 3.6 MAF 分层（原 3.2） | figs.py → fig_imp_maf | claude_fig2.png |
 | 图 3.7 参考面板规模（原 3.3） | figs.py → fig_imp_ref | claude_fig3.png |
 | 图 4.4 GRM 对角元/非对角元（12-02 时为 4.1） | figs.py → fig_grm | claude_fig4.png |
-| 图 5.1 GBLUP 准确度 | figs.py → fig_gs_depth | claude_fig5.png |
-| 图 5.2 固定预算 | figs.py → fig_budget | claude_fig6.png |
+| 图 5.2 GBLUP 准确度（原 5.1） | figs.py → fig_gs_depth | claude_fig5.png |
+| 图 5.4 固定预算（12-01 时为 5.2） | figs.py → fig_budget | claude_fig6.png |
 | 图 1.1–1.9 | 模拟案例_SimGBS/fig_ch12.py → f1_1 … f1_9 | claude_fig7 … claude_fig15.png |
 | 图 2.1–2.12 | fig_ch12.py → f2_1 … f2_12 | claude_fig16 … claude_fig27.png |
 | (publisher logo) | — | image1.tiff |
 
 New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in `figures/out/`
 (agent appends rows below).
-| 图 5.2 名义遗传力随深度 | figures/make_extra_figs.py → fig_h2_depth | 新增（out/fig_h2_depth.png） |
+| 图 5.3 名义遗传力随深度（12-02 时为 5.2） | figures/make_extra_figs.py → fig_h2_depth | 新增（out/fig_h2_depth.png） |
 | 图 3.4 检出率 vs 泊松（12-02 时为 3.2） | make_extra_figs.py → fig_callrate_poisson | 新增 |
 | 图 3.8 LD 衰减（12-02 时为 3.5） | make_extra_figs.py → fig_ld_decay | 新增 |
 | 图 2.16 后验概率 vs 读段（原 2.14） | make_extra_figs.py → fig_posterior_reads | 新增（本章 GL/GP 一节在第二章，不是第三章） |
@@ -28,8 +28,9 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 4.1 VanRaden GRM 计算步骤示意（F8，12-03） | make_extra_figs.py → fig_vanraden_flow | media/image21.png（新增） |
 | 图 4.2 特征值谱与正定性修正（F9，12-03，示例模拟） | make_extra_figs.py → fig_eig_bending | media/image22.png（新增） |
 | 图 4.6 GRM 尺度与名义遗传力（F10，12-03） | make_extra_figs.py → fig_grm_h2 | media/image23.png（新增） |
+| 图 5.1 GBLUP 流程示意（F11，12-03） | make_extra_figs.py → fig_gblup_flow | media/image24.png（新增） |
 | 图 4.5 GRM 收缩 vs c（12-02 时为 4.2） | make_extra_figs.py → fig_grm_shrink | 新增 |
-| 图 5.4 解析近似 r vs N | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
+| 图 5.5 解析近似 r vs N（12-02 时为 5.4） | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
 | 图 6.1 分型策略流程 | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |
 
 Updates on 2026-12-03 (night task "textbook"):
@@ -63,3 +64,4 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 - 第四章新增图 4.1（F7），原 4.1–4.2 顺延为 4.2–4.3（renum.py，11 处）。
 - 第四章再新增图 4.1（F8），F7 的热图改为 4.2，原 4.1–4.2 再顺延为 4.3–4.4（renum.py，14 处）。
 - 第四章再新增图 4.2（F9），其后 4.2–4.4 顺延为 4.3–4.5（renum.py，14 处）。
+- 第五章新增图 5.1（F11），原 5.1–5.4 顺延为 5.2–5.5（renum.py，24 处）。
