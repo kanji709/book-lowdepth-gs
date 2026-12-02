@@ -298,6 +298,24 @@ def fig_decision_flow():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_decision_flow.png'); plt.close(fig)
 
 
+
+def fig_read_poisson():
+    """第二章（F1）：泊松模型下单个位点读段数的分布，d = 0.5、1、2、4（闭式公式）。"""
+    from scipy.stats import poisson
+    ks = np.arange(0, 9); ds = [0.5, 1, 2, 4]
+    cols = ['0.85', '0.6', '0.35', '0.1']
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    w = 0.2
+    for j, (d, c) in enumerate(zip(ds, cols)):
+        pk = poisson.pmf(ks, d)
+        print(f'd={d}: ' + ' '.join(f'{x:.3f}' for x in pk) + f' | P(>=1)={1 - np.exp(-d):.3f}')
+        ax.bar(ks + (j - 1.5) * w, pk, w, color=c, edgecolor='0', lw=0.4,
+               label=f'd = {d:g}×（无读段 {np.exp(-d):.1%}）')
+    ax.set_xticks(ks); ax.set_xlabel('位点上的读段数 k'); ax.set_ylabel('概率 P(X = k)')
+    ax.set_ylim(0, 0.65)
+    ax.legend(fontsize=7.5, loc='upper right')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_read_poisson.png'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
