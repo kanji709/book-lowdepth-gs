@@ -125,8 +125,27 @@ def b4(K=None, y=Y_B4, h2=H2_B4):
     return dict(lam=lam, Kinv=Kinv, C=C, rhs=rhs, mu=sol[0], u=sol[1:], rel=rel)
 
 
+# ---------------- W1：第五章 GBLUP 小算例（示例数据） ----------------
+G_W1 = np.array([[1.00, 0.45, 0.20, 0.50], [0.45, 1.05, 0.15, 0.40],
+                 [0.20, 0.15, 0.95, 0.10], [0.50, 0.40, 0.10, 1.00]])
+Y_W1 = {1: 4.2, 2: 3.6, 3: 2.8}  # 个体 4 无表型
+
+
+def w1(G=G_W1):
+    r = b4(K=G, y=Y_W1, h2=0.3)
+    u = r['u']
+    r['eig'] = np.linalg.eigvalsh(G)
+    r['u4_regression'] = float(G[3, :3] @ np.linalg.solve(G[:3, :3], u[:3]))
+    Gs = G * 0.5 + np.diag(np.diag(G)) * 0.5  # 非对角元减半（示意 GRM 压缩）
+    r['u_offdiag_half'] = b4(K=Gs, y=Y_W1, h2=0.3)['u']
+    return r
+
+
 if __name__ == '__main__':
     np.set_printoptions(precision=4, suppress=True, linewidth=140)
+    if sys.argv[1] == 'w1':
+        for k, v in w1().items():
+            print(k, '\n', v)
     if sys.argv[1] == 'b1':
         for k, v in b1().items():
             print(k, v)
