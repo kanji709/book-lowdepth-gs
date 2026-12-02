@@ -4,6 +4,7 @@
   "# 文字"   → 标题（复制标题模板，段前分页）
   "## 文字"  → 小标题（复制小标题模板）
   "``` 文字" → 代码/公式行（复制代码模板；未给代码模板时用正文模板）
+  "** 文字"  → 加粗的正文段（如“学习目标”标签）
   其余非空行 → 正文
 格式复制函数沿用 tools/addappendix.py 的 mk()（去掉模板中的修订标记）。"""
 import copy, os, sys, tempfile
@@ -11,6 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from docx_dir import pack, unpack  # noqa: E402
 import docx  # noqa: E402
 from addappendix import mk  # noqa: E402
+from docx.oxml import OxmlElement  # noqa: E402
+from docx.oxml.ns import qn  # noqa: E402
 
 
 def main(a):
@@ -33,9 +36,21 @@ def main(a):
                 kind, text = 'chap', line[3:]
             elif line.startswith('``` '):
                 kind, text = 'code', line[4:]
+            elif line.startswith('** '):
+                kind, text = 'bold', line[3:]
             else:
                 kind, text = 'body', line
-            el = mk(tpl[kind], text, page_break=(kind == 'title'))
+            el = mk(tpl['body' if kind == 'bold' else kind], text, page_break=(kind == 'title'))
+            if kind == 'bold':  # 正文格式 + 加粗（如“学习目标”标签）
+                for r in el.iter(qn('w:r')):
+                    rpr = r.find(qn('w:rPr'))
+                    if rpr is None:
+                        rpr = OxmlElement('w:rPr'); r.insert(0, rpr)
+                    # 架构顺序：rStyle, rFonts, b, bCs, ...
+                    pos = sum(1 for c in rpr if c.tag in (qn('w:rStyle'), qn('w:rFonts')))
+                    for t in ('w:bCs', 'w:b'):
+                        if rpr.find(qn(t)) is None:
+                            rpr.insert(pos, OxmlElement(t))
             anchor.addnext(el); anchor = el; n += 1
         doc.save(path)
         unpack(path, 'manuscript')
