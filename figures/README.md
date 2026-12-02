@@ -39,3 +39,7 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 | 第五章 表 5.1 (W1) | w1 | GBLUP with a 4×4 example G, GEBV of unphenotyped animal |
 | 第三章 表 3.1 (W3) | w3 | D, r², D′ from a 2×2 haplotype table |
 | 第四章 表 4.4 (W4), 第五章 表 5.3 (W2) | (inline, results.json) | see 修改日志.md for the one-liners |
+
+| Appendix figures (附图, no chapter renumbering) | Source | Media |
+|---|---|---|
+| 附图 2-1 HWE 基因型频率（附录二.7） | make_extra_figs.py → fig_hwe | media/image10.png（新增） |

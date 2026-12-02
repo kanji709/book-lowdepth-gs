@@ -42,8 +42,8 @@ def main(a):
     width = float(a[3]) if len(a) > 3 else 14.0
     if not os.path.exists(img):
         sys.exit(f"找不到图片 {img}")
-    if not CAP.match(cap):
-        sys.exit("图题须以“图 X.Y ”开头，例如“图 3.5 不同深度下杂合子漏检概率”")
+    if not (CAP.match(cap) or cap.startswith("附图")):
+        sys.exit("图题须以“图 X.Y ”或“附图”开头，例如“图 3.5 不同深度下杂合子漏检概率”")
     fd, path = tempfile.mkstemp(suffix=".docx")
     os.close(fd)
     try:

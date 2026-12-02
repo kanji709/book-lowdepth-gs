@@ -46,6 +46,21 @@ def fig_h2_depth():
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_h2_depth.png'); plt.close(fig)
 
 
+def fig_hwe():
+    """附录二.7（F22）：Hardy–Weinberg 平衡下 p²、2pq、q² 随 p 的变化（闭式公式）。"""
+    p = np.linspace(0, 1, 201)
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    ax.plot(p, p ** 2, color='0.0', lw=1.3, ls='-', label='$A_1A_1$：$p^2$')
+    ax.plot(p, 2 * p * (1 - p), color='0.35', lw=1.3, ls='--', label='$A_1A_2$：$2pq$')
+    ax.plot(p, (1 - p) ** 2, color='0.6', lw=1.3, ls='-.', label='$A_2A_2$：$q^2$')
+    ax.axvline(0.6, color='0.5', lw=0.6, ls=':')
+    ax.text(0.615, 0.93, 'p = 0.6：0.36、0.48、0.16\n（第二章表 2.2 的先验）', fontsize=7)
+    ax.set_xlabel('等位基因 $A_1$ 的频率 $p$'); ax.set_ylabel('基因型频率')
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1.05)
+    ax.legend(fontsize=7.5, loc='center left')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_hwe.png'); plt.close(fig)
+
+
 def fig_callrate_poisson():
     rows = [r for r in res['imp'] if r['method'] == '硬判']
     fig, ax = plt.subplots(figsize=(4.8, 3.2))
