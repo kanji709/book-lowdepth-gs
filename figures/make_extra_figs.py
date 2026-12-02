@@ -41,7 +41,7 @@ def fig_h2_depth():
     h2 = res['meta']['H2']
     ax.axhline(h2, color='0', lw=0.8, ls=(0, (4, 3)))
     ax.text(0.5, h2 - 0.07, '真实遗传力 0.3', fontsize=7.5)
-    logx(ax); ax.set_ylabel('REML 估计的名义遗传力 $\\hat{h}^2$'); ax.set_ylim(0, 1.45); ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    logx(ax); ax.set_ylabel('名义遗传力估计值（REML）'); ax.set_ylim(0, 1.45); ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.legend(fontsize=7.5, loc='upper right')
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_h2_depth.png'); plt.close(fig)
 
