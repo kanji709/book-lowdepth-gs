@@ -69,8 +69,8 @@ def build(tpl_tbl, data):
 
 def main(a):
     idx, cap, data = int(a[0]), a[1], json.load(open(a[2], encoding="utf8"))
-    if not CAP.match(cap):
-        sys.exit("表题须以“表 X.Y ”开头")
+    if not (CAP.match(cap) or cap.startswith("附表")):
+        sys.exit("表题须以“表 X.Y ”或“附表”开头")
     fd, path = tempfile.mkstemp(suffix=".docx"); os.close(fd)
     try:
         pack("manuscript", path)
