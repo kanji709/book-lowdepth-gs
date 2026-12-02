@@ -22,3 +22,20 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 4.2 GRM 收缩 vs c | make_extra_figs.py → fig_grm_shrink | 新增 |
 | 图 5.4 解析近似 r vs N | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
 | 图 6.1 分型策略流程 | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |
+
+Updates on 2026-12-03 (night task "textbook"):
+- 图 5.2 (`fig_h2_depth`, media/image2.png): y-axis label changed to plain text 名义遗传力估计值（REML）; same pixel size (1440×960).
+- No figure renumbering tonight. Table numbers shifted: 第三章 new 表 3.1 (old 3.1→3.2, 3.2→3.3); 第五章 new 表 5.1 and 5.3 (old 5.1→5.2, 5.2→5.4, 5.3→5.5); new 表 4.4 and 5.6.
+
+Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figures/worked_examples.py <name>`):
+
+| Book location | Function | What it computes |
+|---|---|---|
+| 第四章 表 4.1–4.2 | d2 | 3×4 toy GRM, three ways |
+| 第五章 表 5.4 (选择响应) | d3 | R = i·r·σ_A/L |
+| 附录二.1 | b1 | single-locus mean, α, breeding values, σ²_A, σ²_D |
+| 附录二.3 / 习题 A2.1 | b3 (`amat`) | tabular A matrix, inbreeding |
+| 附录二.4–二.5 / 习题 A2.2 | b4 | animal-model MME, û, reliabilities |
+| 第五章 表 5.1 (W1) | w1 | GBLUP with a 4×4 example G, GEBV of unphenotyped animal |
+| 第三章 表 3.1 (W3) | w3 | D, r², D′ from a 2×2 haplotype table |
+| 第四章 表 4.4 (W4), 第五章 表 5.3 (W2) | (inline, results.json) | see 修改日志.md for the one-liners |
