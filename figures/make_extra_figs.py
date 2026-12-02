@@ -456,6 +456,34 @@ def fig_dosage_het():
                    ha='right', va='top')
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_dosage_het.png'); plt.close(fig)
 
+
+def fig_toy_grm():
+    """第四章（F7）：表 4.2 示例数据的三种 GRM 灰度热图（同一色标），数值来自 worked_examples.py d2。"""
+    sys.path.insert(0, HERE)
+    import worked_examples as w
+    r = w.d2()
+    mats = [(r['Gh'], '硬判基因型 GRM'), (r['Gd'], '期望剂量 GRM'), (r['Gk'], 'KGD 式深度校正 GRM')]
+    vmax = 1.8
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.8))
+    for ax, (G, t) in zip(axs, mats):
+        im = ax.imshow(G, cmap='Greys', vmin=-vmax, vmax=vmax)
+        for i in range(3):
+            for j in range(3):
+                v = G[i, j]
+                ax.text(j, i, f'{v:.2f}', ha='center', va='center', fontsize=8,
+                        color='white' if v > 0.6 else 'black')
+        ax.set_xticks(range(3)); ax.set_yticks(range(3))
+        ax.set_xticklabels(['个体1', '个体2', '个体3'], fontsize=7.5); ax.set_yticklabels(['个体1', '个体2', '个体3'], fontsize=7.5)
+        ax.set_title(t, fontsize=8.5)
+        for sp in ax.spines.values():
+            sp.set_visible(True); sp.set_linewidth(0.6)
+        ax.tick_params(length=0)
+        if ax is not axs[0]:
+            ax.set_yticklabels([])
+    cb = fig.colorbar(im, ax=axs, shrink=0.8, pad=0.02)
+    cb.ax.tick_params(labelsize=7); cb.set_label('关系系数', fontsize=8)
+    fig.savefig(f'{OUT}/fig_toy_grm.png', bbox_inches='tight'); plt.close(fig)
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:

@@ -5,7 +5,7 @@
 | 图 3.3 填充精度（原 3.1） | 模拟案例_SimGBS/figs.py → fig_imp_depth | claude_fig1.png |
 | 图 3.6 MAF 分层（原 3.2） | figs.py → fig_imp_maf | claude_fig2.png |
 | 图 3.7 参考面板规模（原 3.3） | figs.py → fig_imp_ref | claude_fig3.png |
-| 图 4.1 GRM 对角元/非对角元 | figs.py → fig_grm | claude_fig4.png |
+| 图 4.2 GRM 对角元/非对角元（原 4.1） | figs.py → fig_grm | claude_fig4.png |
 | 图 5.1 GBLUP 准确度 | figs.py → fig_gs_depth | claude_fig5.png |
 | 图 5.2 固定预算 | figs.py → fig_budget | claude_fig6.png |
 | 图 1.1–1.9 | 模拟案例_SimGBS/fig_ch12.py → f1_1 … f1_9 | claude_fig7 … claude_fig15.png |
@@ -24,7 +24,8 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 3.1 参考单倍型 HMM 镶嵌示意（F3，12-03） | make_extra_figs.py → fig_hmm_mosaic | media/image17.png（新增） |
 | 图 3.2 分型与填充流程（F4，12-03） | make_extra_figs.py → fig_imp_workflow | media/image18.png（新增） |
 | 图 3.5 杂合子期望剂量分布（F6，12-03） | make_extra_figs.py → fig_dosage_het | media/image19.png（新增） |
-| 图 4.2 GRM 收缩 vs c | make_extra_figs.py → fig_grm_shrink | 新增 |
+| 图 4.1 示例三种 GRM 热图（F7，12-03） | make_extra_figs.py → fig_toy_grm | media/image20.png（新增） |
+| 图 4.3 GRM 收缩 vs c（原 4.2） | make_extra_figs.py → fig_grm_shrink | 新增 |
 | 图 5.4 解析近似 r vs N | make_extra_figs.py → fig_accuracy_vs_n | 新增（Me=1000 为示意假设） |
 | 图 6.1 分型策略流程 | make_extra_figs.py → fig_decision_flow | 新增（据第五章“补充二”，草稿） |
 
@@ -56,3 +57,4 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 - 2026-12-03 08:10 起：第三章新增图 3.1（F3），原图 3.1–3.5 顺延为 3.2–3.6（用 tools/renum.py 全书替换，22 处）。上表“原”字标注为旧号。
 - 随后第三章再新增图 3.2（F4），原 3.2–3.6 再顺延为 3.3–3.7（renum.py，22 处）。
 - 随后第三章再新增图 3.5（F6），原 3.5–3.7 顺延为 3.6–3.8（renum.py，13 处）。F5 跳过（与图 3.3 重复）。
+- 第四章新增图 4.1（F7），原 4.1–4.2 顺延为 4.2–4.3（renum.py，11 处）。
