@@ -75,3 +75,8 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 - 第五章新增图 5.5（F15），原 5.5–5.6 顺延为 5.6–5.7（renum.py，15 处）。F14 跳过（与图 5.7 同一公式、同一坐标）。tools/addsection.py 新增“b段号”用法，可插在表格之后。
 - 第六章新增图 6.1（F16），原 6.1 顺延为 6.2（renum.py，3 处）。
 - 第六章新增图 6.2（F18），原 6.2 顺延为 6.3（renum.py，3 处）。F17 跳过（见修改日志）。
+
+## 2026-12-04 补充模拟（今晚任务 X3/X4）
+- `make_extra_figs.py` 新增 `fig_extra_budget`、`fig_extra_gs`、`fig_extra_theta`，数据为 results.json + `模拟案例_SimGBS/extra/results_extra.json`。
+- 插入书稿：图 5.8 = fig_extra_budget（media/image31.png），图 3.9 = fig_extra_theta（media/image32.png）；fig_extra_gs 只在报告中使用（正文只写一句）。原图 5.8（验证方案）顺延为图 5.9。
+- `data_table_5_6_extra.json`：表 5.6 的数据（addtable.py 输入）；`x4_ch3.txt`、`x4_app1.txt`：第三章、附录一插入段落的源文本（addsection.py 输入）。
