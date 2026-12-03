@@ -75,3 +75,55 @@ depth 8.0 rep 2: mean 8.24, call rate 0.676
 depth 16.0 rep 1: mean 16.556, call rate 0.89
 depth 16.0 rep 2: mean 16.56, call rate 0.889
 SimGBS failed
+== start Fri Dec  4 00:27:45 AEDT 2026
+ERROR: LoadError: MethodError: no method matching lastindex(::Nothing)
+
+Closest candidates are:
+  lastindex(::Any, !Matched::Any)
+   @ Base abstractarray.jl:427
+  lastindex(!Matched::LazyString)
+   @ Base strings/lazy.jl:93
+  lastindex(!Matched::Base.JuliaSyntax.SourceFile)
+   @ Base /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/default-honeycrisp-XC9YQX9HH2.0/build/default-honeycrisp-XC9YQX9HH2-0/julialang/julia-release-1-dot-10/base/JuliaSyntax/src/source_files.jl:132
+  ...
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/book-lowdepth-gs/模拟案例_SimGBS/extra/run_simgbs_extra.jl:76
+in expression starting at /Users/jkan0113/book-lowdepth-gs/模拟案例_SimGBS/extra/run_simgbs_extra.jl:74
+INFO: Using chromsome [1, 2, 3] in the simulation!
+CHROMOSOME 1: 119769 GBS fragments are generated through virtual digestion using ApeKI.
+CHROMOSOME 1: Estimated chromosome length equals to 42.628823 Mb.
+CHROMOSOME 1: Subsetting chromosome is not required. Keeping all 119769 available GBS fragments.
+CHROMOSOME 2: 95658 GBS fragments are generated through virtual digestion using ApeKI.
+CHROMOSOME 2: Estimated chromosome length equals to 44.86312 Mb.
+CHROMOSOME 2: Subsetting chromosome is not required. Keeping all 95658 available GBS fragments.
+CHROMOSOME 3: 88979 GBS fragments are generated through virtual digestion using ApeKI.
+CHROMOSOME 3: Estimated chromosome length equals to 45.041622 Mb.
+CHROMOSOME 3: Subsetting chromosome is not required. Keeping all 88979 available GBS fragments.
+INFO: 69008 out of 304406 GBS fragments are selected after size-selection with lower and upper thresholds equals to [65, 195].
+INFO: Expected sequencing coverage based on 69008 selected GBS fragments is approximately 6.48%.
+CHANGING POP SIZE GEN 10: Done!
+CHANGING POP SIZE GEN 20: Done!
+CONSTANT POP SIZE GEN 10: Done
+CONSTANT POP SIZE GEN 20: Done
+CONSTANT POP SIZE GEN 30: Done
+CONSTANT POP SIZE GEN 40: Done
+INFO: Collecting 500 individual at Gen 50
+INFO: Simulating from the given pedigree file: out/sim.ped.
+INFO: Sampling 2720 Individuals from the specified pedigree.
+INFO: A total of 300 QTLs are sampled randomly across 3 chromosome(s).
+CHROMOSOME 1: 81753 SNPs sampled with average SNP density = 0.001 (window size = 1000000 bp).
+CHROMOSOME 2: 86344 SNPs sampled with average SNP density = 0.001 (window size = 1000000 bp).
+CHROMOSOME 3: 85957 SNPs sampled with average SNP density = 0.001 (window size = 1000000 bp).
+CHR 1: 7008 SNPs on 6252 GBS fragments
+CHR 2: 5018 SNPs on 4410 GBS fragments
+CHR 3: 4191 SNPs on 3686 GBS fragments
+CHROMOSOME 1: Filling haplotypes!
+CHROMOSOME 1: DONE!
+CHROMOSOME 2: Filling haplotypes!
+CHROMOSOME 2: DONE!
+CHROMOSOME 3: Filling haplotypes!
+CHROMOSOME 3: DONE!
+INFO: N=2720, SNP=16217, fragments=14348
+SimGBS failed

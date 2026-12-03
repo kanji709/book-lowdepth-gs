@@ -71,7 +71,7 @@ println("INFO: N=$N, SNP=$(sum(numSNP)), fragments=$(length(fragSNP))")
 # 0.1× 时 Gamma(meanDepth/11, 11) 会抽到恰好为 0 的片段期望深度，SimGBS 0.1.8 的 NegativeBinomial(0, 0.5) 因 r = 0 报错。
 # 这里在 SimGBS 模块内逐字复制 sampleReadDepth，仅把该行改为“期望深度为 0 则读段数为 0”（r → 0 时负二项分布退化为 0 点分布，数学上等价）。
 # 原六个深度不含 0 值（否则原脚本即报错），因此改动只影响新增深度。
-let src = read(joinpath(pkgdir(SimGBS), "src", "gbs.jl"), String)
+let src = replace(read(joinpath(pkgdir(SimGBS), "src", "gbs.jl"), String), "\r\n" => "\n")   # 源文件为 CRLF 行尾
     i0 = findfirst("function sampleReadDepth(", src)[1]
     i1 = findnext("\n    depthMat\nend", src, i0)[end]
     f = replace(src[i0:i1], "function sampleReadDepth(" => "function sampleReadDepthSafe(",
