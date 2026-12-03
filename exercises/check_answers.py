@@ -88,6 +88,14 @@ def ch4():
     import worked_examples as w
     r = w.d2()
     print('4.9 Gd[1,1]=%.3f  Gk[0,0]=%.3f  Gk[0,1]=%.3f' % (r['Gd'][1, 1], r['Gk'][0, 0], r['Gk'][0, 1]))
+    # 4.11（2026-12-04 新增，对应表 4.6）：期望剂量 GRM 压缩 ≈ 剂量 r²、(r²)²
+    g = {(float(x['depth']), x['method']): x for x in res['grm'] if x['depth'] != 'true'}
+    r2 = [x['r2'] for x in res['imp'] if float(x['depth']) == 1.0 and x['method'] == '期望剂量' and x['rep'] == 1][0]
+    dg, sl = g[(1.0, '期望剂量')]['diag_mean'], g[(1.0, '期望剂量')]['off_slope']
+    print('4.11 (a) r2=%.3f diag=%.3f slope=%.4f  diag/r2=%.2f (rounded %.2f)  r2^2=%.4f  slope/r2^2=%.2f (rounded %.2f)'
+          % (r2, dg, sl, dg / r2, round(dg, 3) / round(r2, 3), r2 ** 2, sl / r2 ** 2, round(sl, 4) / round(round(r2, 3) ** 2, 4)))
+    h = [x['r2'] for x in res['imp'] if float(x['depth']) == 0.5 and x['method'] == 'LD填充' and x['rep'] == 1][0]
+    print('4.11 (c) HMM 0.5x r2=%.3f r2^2=%.3f slope=%.3f' % (h, h * h, g[(0.5, 'LD填充')]['off_slope']))
 
 
 def ch5():
