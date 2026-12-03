@@ -24,13 +24,15 @@ for i, p in enumerate(d.paragraphs):
     ts = [t for t in p._p.iter(qn('w:t'))
           if t.text and not any(a.tag == qn('w:del') for a in t.iterancestors())]
     s = ''.join(t.text for t in ts)
+    # 含 OMML 的段：括号的另一半可能在公式里（m:t），改一半会造成全角/半角不配对，故不改括号
+    has_math = bool(p._p.xpath('.//m:oMath'))
     pos = []
     for k, t in enumerate(ts):
         for j in range(len(t.text)):
             pos.append((k, j))
     hits = []
     for g, ch in enumerate(s):
-        if ch not in MAP:
+        if ch not in MAP or (has_math and ch in '()'):
             continue
         k, j = pos[g]
         L = len(ts[k].text)
