@@ -1,1 +1,71 @@
 == start Fri Dec  4 00:29:40 AEDT 2026
+INFO: Using chromsome [1, 2, 3] in the simulation!
+CHROMOSOME 1: 119769 GBS fragments are generated through virtual digestion using ApeKI.
+CHROMOSOME 1: Estimated chromosome length equals to 42.628823 Mb.
+CHROMOSOME 1: Subsetting chromosome is not required. Keeping all 119769 available GBS fragments.
+CHROMOSOME 2: 95658 GBS fragments are generated through virtual digestion using ApeKI.
+CHROMOSOME 2: Estimated chromosome length equals to 44.86312 Mb.
+CHROMOSOME 2: Subsetting chromosome is not required. Keeping all 95658 available GBS fragments.
+CHROMOSOME 3: 88979 GBS fragments are generated through virtual digestion using ApeKI.
+CHROMOSOME 3: Estimated chromosome length equals to 45.041622 Mb.
+CHROMOSOME 3: Subsetting chromosome is not required. Keeping all 88979 available GBS fragments.
+INFO: 69008 out of 304406 GBS fragments are selected after size-selection with lower and upper thresholds equals to [65, 195].
+INFO: Expected sequencing coverage based on 69008 selected GBS fragments is approximately 6.48%.
+CHANGING POP SIZE GEN 10: Done!
+CHANGING POP SIZE GEN 20: Done!
+CONSTANT POP SIZE GEN 10: Done
+CONSTANT POP SIZE GEN 20: Done
+CONSTANT POP SIZE GEN 30: Done
+CONSTANT POP SIZE GEN 40: Done
+INFO: Collecting 500 individual at Gen 50
+INFO: Simulating from the given pedigree file: out/sim.ped.
+INFO: Sampling 2720 Individuals from the specified pedigree.
+INFO: A total of 300 QTLs are sampled randomly across 3 chromosome(s).
+CHROMOSOME 1: 81753 SNPs sampled with average SNP density = 0.001 (window size = 1000000 bp).
+CHROMOSOME 2: 86344 SNPs sampled with average SNP density = 0.001 (window size = 1000000 bp).
+CHROMOSOME 3: 85957 SNPs sampled with average SNP density = 0.001 (window size = 1000000 bp).
+CHR 1: 7008 SNPs on 6252 GBS fragments
+CHR 2: 5018 SNPs on 4410 GBS fragments
+CHR 3: 4191 SNPs on 3686 GBS fragments
+CHROMOSOME 1: Filling haplotypes!
+CHROMOSOME 1: DONE!
+CHROMOSOME 2: Filling haplotypes!
+CHROMOSOME 2: DONE!
+CHROMOSOME 3: Filling haplotypes!
+CHROMOSOME 3: DONE!
+INFO: N=2720, SNP=16217, fragments=14348
+depth 0.1 rep 1: mean 0.105, call rate 0.009
+depth 0.1 rep 2: mean 0.107, call rate 0.009
+depth 0.25 rep 1: mean 0.258, call rate 0.029
+depth 0.25 rep 2: mean 0.261, call rate 0.029
+SIMGBS DONE
+[    0.1s] N=2720, SNP=16217, fragments=14348, QTL=300; segregating in targets (MAF>0.01): 16077
+[    0.5s] LD {'0-10kb': 0.07972419921124498, '10-100kb': 0.0921749604578236, '100-500kb': 0.06617550182508289, '500-1000kb': 0.048043396651342656, '1000-5000kb': 0.022471359525301386, '5000-20000kb': 0.007791929791689888}
+[    4.0s] baselines [{'depth': 'true', 'method': '真实基因型', 'acc': 0.7835316822685392, 'acc_sd': 0.0411850107972775, 'slope': 1.0019647605695048, 'h2': 0.31000000000000005}, {'depth': 'chip10', 'method': '低密度标记(10%)', 'acc': 0.7666830981262498, 'acc_sd': 0.039660055333070356, 'slope': 1.0146257271282744, 'h2': 0.29000000000000004}]
+[   34.9s] repro {'baselines_orig': [{'depth': 'true', 'method': '真实基因型', 'acc': 0.7835316822685392, 'acc_sd': 0.0411850107972775, 'slope': 1.0019647605695048, 'h2': 0.31000000000000005}, {'depth': 'chip10', 'method': '低密度标记(10%)', 'acc': 0.7666830981262498, 'acc_sd': 0.039660055333070356, 'slope': 1.0146257271282744, 'h2': 0.29000000000000004}], 'baselines_new': [{'depth': 'true', 'method': '真实基因型', 'acc': 0.7835316822685392, 'acc_sd': 0.0411850107972775, 'slope': 1.0019647605695048, 'h2': 0.31000000000000005}, {'depth': 'chip10', 'method': '低密度标记(10%)', 'acc': 0.7666830981262498, 'acc_sd': 0.039660055333070356, 'slope': 1.0146257271282744, 'h2': 0.29000000000000004}], 'depth_check': [{'depth': 0.5, 'rep': 1, 'callrate_new': 0.06139975822874157, 'callrate_orig': 0.06139975822874157, 'mean_depth_new': 0.5253644823417737, 'mean_depth_orig': 0.5253644823417737}, {'depth': 0.5, 'rep': 2, 'callrate_new': 0.06042913046182637, 'callrate_orig': 0.06042913046182637, 'mean_depth_new': 0.5086931100600102, 'mean_depth_orig': 0.5086931100600102}, {'depth': 1.0, 'rep': 1, 'callrate_new': 0.12606496994085528, 'callrate_orig': 0.12606496994085528, 'mean_depth_new': 1.038855616043443, 'mean_depth_orig': 1.038855616043443}, {'depth': 1.0, 'rep': 2, 'callrate_new': 0.12645072220374232, 'callrate_orig': 0.12645072220374232, 'mean_depth_new': 1.0387383272349644, 'mean_depth_orig': 1.0387383272349644}, {'depth': 2.0, 'rep': 1, 'callrate_new': 0.24434328273444916, 'callrate_orig': 0.24434328273444916, 'mean_depth_new': 2.1004754834749075, 'mean_depth_orig': 2.1004754834749075}, {'depth': 2.0, 'rep': 2, 'callrate_new': 0.24180311598259463, 'callrate_orig': 0.24180311598259463, 'mean_depth_new': 2.0531107090604728, 'mean_depth_orig': 2.0531107090604728}, {'depth': 4.0, 'rep': 1, 'callrate_new': 0.4292674925832475, 'callrate_orig': 0.4292674925832475, 'mean_depth_new': 4.102961887222092, 'mean_depth_orig': 4.102961887222092}, {'depth': 4.0, 'rep': 2, 'callrate_new': 0.43037482658185744, 'callrate_orig': 0.43037482658185744, 'mean_depth_new': 4.1024199842605285, 'mean_depth_orig': 4.1024199842605285}, {'depth': 8.0, 'rep': 1, 'callrate_new': 0.6761730909130246, 'callrate_orig': 0.6761730909130246, 'mean_depth_new': 8.30489302838784, 'mean_depth_orig': 8.30489302838784}, {'depth': 8.0, 'rep': 2, 'callrate_new': 0.6754756592593795, 'callrate_orig': 0.6754756592593795, 'mean_depth_new': 8.234958528386487, 'mean_depth_orig': 8.234958528386487}, {'depth': 16.0, 'rep': 1, 'callrate_new': 0.8896310689588962, 'callrate_orig': 0.8896310689588962, 'mean_depth_new': 16.55107493556823, 'mean_depth_orig': 16.55107493556823}, {'depth': 16.0, 'rep': 2, 'callrate_new': 0.889339564216772, 'callrate_orig': 0.889339564216772, 'mean_depth_new': 16.562204553629137, 'mean_depth_orig': 16.562204553629137}]}
+[   41.1s] theta [{'depth': 0.5, 'theta': 5, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.9015625095673319, 'concord': 0.9528657010014306}, {'depth': 0.5, 'theta': 5, 'set': '目标群前200个体', 'r2': 0.9603215973610669, 'concord': 0.9801666977669963}]
+[   42.9s] theta [{'depth': 0.5, 'theta': 10, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.905062726579458, 'concord': 0.9538457501399514}, {'depth': 0.5, 'theta': 10, 'set': '目标群前200个体', 'r2': 0.9604146843619431, 'concord': 0.9800376313988929}]
+[   44.6s] theta [{'depth': 0.5, 'theta': 25, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.9077267500676136, 'concord': 0.9543787320395596}, {'depth': 0.5, 'theta': 25, 'set': '目标群前200个体', 'r2': 0.9600272456308082, 'concord': 0.9797757666231262}]
+[   46.4s] theta [{'depth': 0.5, 'theta': 50, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.902801770156568, 'concord': 0.9516387929962058}, {'depth': 0.5, 'theta': 50, 'set': '目标群前200个体', 'r2': 0.9532682645370651, 'concord': 0.9768389624930024}]
+[   48.2s] theta [{'depth': 0.5, 'theta': 100, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.8688000241952869, 'concord': 0.9338560132487405}, {'depth': 0.5, 'theta': 100, 'set': '目标群前200个体', 'r2': 0.9167240864918615, 'concord': 0.9592296448342352}]
+[   49.9s] theta [{'depth': 0.5, 'theta': 200, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.742701141968674, 'concord': 0.8631880947938048}, {'depth': 0.5, 'theta': 200, 'set': '目标群前200个体', 'r2': 0.7738194279243313, 'concord': 0.8789345027057287}]
+[   51.7s] theta [{'depth': 0.5, 'theta': 400, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.536894692466741, 'concord': 0.7512012502332525}, {'depth': 0.5, 'theta': 400, 'set': '目标群前200个体', 'r2': 0.5565758208145613, 'concord': 0.7606817192262239}]
+[   53.4s] theta [{'depth': 0.5, 'theta': 800, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.33917804149616765, 'concord': 0.656415998009579}, {'depth': 0.5, 'theta': 800, 'set': '目标群前200个体', 'r2': 0.35208435271392846, 'concord': 0.6621347266281022}]
+[   55.2s] theta [{'depth': 0.5, 'theta': 1600, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.20001939521050402, 'concord': 0.6010659637992163}, {'depth': 0.5, 'theta': 1600, 'set': '目标群前200个体', 'r2': 0.2072513380045752, 'concord': 0.6042825153946632}]
+[   61.3s] theta [{'depth': 1.0, 'theta': 5, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.9535237494822388, 'concord': 0.9776837640728991}, {'depth': 1.0, 'theta': 5, 'set': '目标群前200个体', 'r2': 0.9797693757656484, 'concord': 0.99006562169559}]
+[   63.3s] theta [{'depth': 1.0, 'theta': 10, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.9544941772878394, 'concord': 0.9778773636250544}, {'depth': 1.0, 'theta': 10, 'set': '目标群前200个体', 'r2': 0.9799102720892868, 'concord': 0.9900329663494433}]
+[   65.2s] theta [{'depth': 1.0, 'theta': 25, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.95515604003546, 'concord': 0.977828186228774}, {'depth': 1.0, 'theta': 25, 'set': '目标群前200个体', 'r2': 0.9795927652460139, 'concord': 0.9897567954220314}]
+[   67.1s] theta [{'depth': 1.0, 'theta': 50, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.9544089885537897, 'concord': 0.9773099769857561}, {'depth': 1.0, 'theta': 50, 'set': '目标群前200个体', 'r2': 0.9782412451832947, 'concord': 0.9892249797847857}]
+[   68.9s] theta [{'depth': 1.0, 'theta': 100, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.9489813043060004, 'concord': 0.9747630543633763}, {'depth': 1.0, 'theta': 100, 'set': '目标群前200个体', 'r2': 0.972325932581361, 'concord': 0.9867646327051067}]
+[   70.8s] theta [{'depth': 1.0, 'theta': 200, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.9209021063212435, 'concord': 0.9610503358835604}, {'depth': 1.0, 'theta': 200, 'set': '目标群前200个体', 'r2': 0.9433579047220465, 'concord': 0.9729831436213224}]
+[   72.6s] theta [{'depth': 1.0, 'theta': 400, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.8181149564266156, 'concord': 0.9046930397462213}, {'depth': 1.0, 'theta': 400, 'set': '目标群前200个体', 'r2': 0.8373799518563458, 'concord': 0.9150329663494433}]
+[   74.5s] theta [{'depth': 1.0, 'theta': 800, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.6184669498419129, 'concord': 0.7960055514088449}, {'depth': 1.0, 'theta': 800, 'set': '目标群前200个体', 'r2': 0.634234283659275, 'concord': 0.803516825278348}]
+[   76.4s] theta [{'depth': 1.0, 'theta': 1600, 'set': '独立个体(G0非参考,n=320)', 'r2': 0.4011449726455756, 'concord': 0.6896626391739752}, {'depth': 1.0, 'theta': 1600, 'set': '目标群前200个体', 'r2': 0.4119850075403097, 'concord': 0.6946753125583132}]
+[  107.1s] depth 0.1 rep 1: callrate 0.009 meandepth 0.11 [('硬判', 0.006, 0.409), ('期望剂量', 0.007, 0.409), ('LD填充', 0.516, 0.753)] [('期望剂量', 0.114), ('深度校正GRM', 0.083), ('LD填充', 0.541)]
+[  107.9s] budget {'depth': 0.1, 'n_train': 1428, 'cost_per_sample': 1.05, 'acc': 0.5115188558234501, 'acc_sd': 0.023680942198859512}
+[  121.3s] depth 0.1 rep 2: callrate 0.009 meandepth 0.11 [('硬判', 0.007, 0.41), ('期望剂量', 0.007, 0.41)] 
+[  150.8s] depth 0.25 rep 1: callrate 0.029 meandepth 0.26 [('硬判', 0.019, 0.433), ('期望剂量', 0.021, 0.431), ('LD填充', 0.891, 0.945)] [('期望剂量', 0.318), ('深度校正GRM', 0.256), ('LD填充', 0.759)]
+[  151.5s] budget {'depth': 0.25, 'n_train': 1333, 'cost_per_sample': 1.125, 'acc': 0.7140332572531175, 'acc_sd': 0.045722666488563074}
+[  163.7s] depth 0.25 rep 2: callrate 0.029 meandepth 0.26 [('硬判', 0.019, 0.433), ('期望剂量', 0.021, 0.431)] 
+[  163.7s] ALL DONE
+== end Fri Dec  4 00:34:37 AEDT 2026
