@@ -820,6 +820,86 @@ def fig_pedigree_A():
     print(A)
     fig.tight_layout(); fig.savefig(f'{OUT}/fig_pedigree_A.png'); plt.close(fig)
 
+# ---------------- 补充模拟（今晚任务 X3）：0.1×、0.25× 与 θ 敏感性；数据为 results.json + extra/results_extra.json
+EXTRA_PATH = os.path.join(HERE, '..', '模拟案例_SimGBS', 'extra', 'results_extra.json')
+DEP_X = [0.1, 0.25, 0.5, 1, 2, 4, 8, 16]
+
+
+def _extra():
+    return json.load(open(EXTRA_PATH, encoding='utf8'))
+
+
+def _logx_ext(ax):
+    ax.set_xscale('log', base=2); ax.set_xticks(DEP_X)
+    ax.set_xticklabels(['0.1', '0.25', '0.5', '1', '2', '4', '8', '16'])
+    ax.minorticks_off(); ax.set_xlabel('平均测序深度（×）')
+
+
+def fig_extra_budget():
+    """X3(a)：固定预算（1,500 单位，成本 1 + 0.5d）下的预测准确度，0.1×–16×；空心为补充模拟。"""
+    ex = _extra()
+    rows = sorted(res['budget'] + ex['budget'], key=lambda r: r['depth'])
+    d = np.array([r['depth'] for r in rows]); a = np.array([r['acc'] for r in rows]); sd = np.array([r['acc_sd'] for r in rows])
+    new = np.isin(d, [0.1, 0.25])
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    ax.plot(d, a, color='0', lw=1.1, zorder=1)
+    ax.errorbar(d[~new], a[~new], yerr=sd[~new], fmt='o', color='0', ms=4.5, capsize=2.5, lw=0.8, label='原模拟（0.5×–16×）', zorder=2)
+    ax.errorbar(d[new], a[new], yerr=sd[new], fmt='o', mfc='white', mec='0', color='0', ms=5, capsize=2.5, lw=0.8,
+                label='补充模拟（0.1×、0.25×）', zorder=3)
+    for x, y, e, r in zip(d, a, sd, rows):
+        ax.text(x, y - e - 0.03, 'n = %d' % r['n_train'], ha='center', fontsize=6.8)
+    _logx_ext(ax); ax.set_ylabel('预测准确度'); ax.set_ylim(0.35, 0.85)
+    ax.legend(fontsize=7.5, loc='lower center')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_extra_budget.png'); plt.close(fig)
+    for r in rows:
+        print(r['depth'], r['n_train'], round(r['acc'], 4), round(r['acc_sd'], 4))
+
+
+def fig_extra_gs():
+    """X3(b)：GBLUP 预测准确度随深度（0.1×–16×），四种方法；0.1×、0.25× 为补充模拟。"""
+    ex = _extra()
+    rows = [r for r in res['gs'] + ex['gs'] if r['depth'] not in ('true', 'chip10')]
+    fig, ax = plt.subplots(figsize=(4.8, 3.4))
+    for m in ['硬判', '期望剂量', '深度校正GRM', 'LD填充']:
+        xs = [d for d in DEP_X if any(float(r['depth']) == d and r['method'] == m for r in rows)]
+        ys = [next(r['acc'] for r in rows if float(r['depth']) == d and r['method'] == m) for d in xs]
+        ax.plot(xs, ys, label=LAB[m], lw=1.2, ms=4, **STY[m])
+        print(m, [round(y, 3) for y in ys])
+    base = {r['method']: r['acc'] for r in res['gs'] if r['depth'] in ('true', 'chip10')}
+    ax.axhline(base['真实基因型'], color='0', lw=0.7, ls=(0, (4, 3)))
+    ax.text(0.1, base['真实基因型'] + 0.015, f"真实基因型 {base['真实基因型']:.3f}", fontsize=7)
+    ax.axvspan(0.08, 0.35, color='0.92', zorder=0)
+    ax.text(0.16, 0.02, '补充模拟', ha='center', fontsize=7, color='0.3')
+    _logx_ext(ax); ax.set_xlim(0.08, 20); ax.set_ylabel('预测准确度'); ax.set_ylim(0, 0.9)
+    ax.legend(fontsize=7, loc='lower right')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_extra_gs.png'); plt.close(fig)
+
+
+def fig_extra_theta():
+    """X3(c)：θ（每 Morgan 状态切换强度）敏感性：HMM 填充 r² 对 θ，两组个体 × 0.5×、1×。"""
+    ex = _extra()
+    th = ex['theta']
+    sets = []
+    for r in th:
+        if r['set'] not in sets:
+            sets.append(r['set'])
+    lab = {sets[0]: '独立个体（G0 非参考，n = 320）', sets[1]: '被评估目标群前 200 个体'}
+    sty = {(sets[0], 0.5): dict(color='0', ls='-', marker='o', mfc='white'), (sets[0], 1.0): dict(color='0', ls='-', marker='o'),
+           (sets[1], 0.5): dict(color='0.5', ls='--', marker='s', mfc='white'), (sets[1], 1.0): dict(color='0.5', ls='--', marker='s')}
+    fig, ax = plt.subplots(figsize=(4.8, 3.3))
+    for s in sets:
+        for dep in (0.5, 1.0):
+            rr = sorted([r for r in th if r['set'] == s and r['depth'] == dep], key=lambda r: r['theta'])
+            ax.plot([r['theta'] for r in rr], [r['r2'] for r in rr], lw=1.1, ms=4, label=f'{lab[s]}，{dep:g}×', **sty[(s, dep)])
+    ax.axvline(25, ymin=0.78, ymax=1.0, color='0.4', lw=0.7, ls=':')
+    ax.text(27, 0.82, 'θ = 25（书中取值）', fontsize=7)
+    ax.set_xscale('log'); ax.set_xticks([5, 10, 25, 50, 100, 200, 400, 800, 1600])
+    ax.set_xticklabels(['5', '10', '25', '50', '100', '200', '400', '800', '1600']); ax.minorticks_off()
+    ax.set_xlabel('状态切换强度 θ（每 Morgan）'); ax.set_ylabel('填充 r²（位点平均）'); ax.set_ylim(0, 1.02)
+    ax.legend(fontsize=6.8, loc='lower left')
+    fig.tight_layout(); fig.savefig(f'{OUT}/fig_extra_theta.png'); plt.close(fig)
+
+
 if __name__ == '__main__':
     names = [k for k in globals() if k.startswith('fig_')] if sys.argv[1] == 'all' else [sys.argv[1]]
     for n in names:
