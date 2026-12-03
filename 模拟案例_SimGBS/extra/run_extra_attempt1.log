@@ -1,0 +1,77 @@
+== start Thu Dec  3 23:49:23 AEDT 2026
+curl: (18) transfer closed with 5985383 bytes remaining to read
+genome ready: >24 dna:primary_assembly primary_assembl >25 dna:primary_assembly primary_assembl >26 dna:primary_assembly primary_assembl 
+ERROR: LoadError: DomainError with 0.0:
+NegativeBinomial: the condition r > zero(r) is not satisfied.
+Stacktrace:
+  [1] #141
+    @ ~/.julia/packages/Distributions/sTgpu/src/univariate/discrete/negativebinomial.jl:39 [inlined]
+  [2] check_args
+    @ ~/.julia/packages/Distributions/sTgpu/src/utils.jl:106 [inlined]
+  [3] #NegativeBinomial#140
+    @ ~/.julia/packages/Distributions/sTgpu/src/univariate/discrete/negativebinomial.jl:39 [inlined]
+  [4] NegativeBinomial
+    @ ~/.julia/packages/Distributions/sTgpu/src/univariate/discrete/negativebinomial.jl:38 [inlined]
+  [5] #79
+    @ ./none:0 [inlined]
+  [6] iterate
+    @ ./generator.jl:47 [inlined]
+  [7] collect_to!(dest::Matrix{Int64}, itr::Base.Generator{Base.Iterators.ProductIterator{Tuple{UnitRange{Int64}, UnitRange{Int64}}}, SimGBS.var"#79#81"{Matrix{Float64}}}, offs::Int64, st::Tuple{Tuple{Int64, Int64}, Tuple{Int64, Int64}})
+    @ Base ./array.jl:892
+  [8] collect_to_with_first!
+    @ ./array.jl:870 [inlined]
+  [9] collect(itr::Base.Generator{Base.Iterators.ProductIterator{Tuple{UnitRange{Int64}, UnitRange{Int64}}}, SimGBS.var"#79#81"{Matrix{Float64}}})
+    @ Base ./array.jl:844
+ [10] sampleReadDepth(numLoci::Int64, numInd::Int64, meanDepth::Float64)
+    @ SimGBS ~/.julia/packages/SimGBS/jirgS/src/gbs.jl:233
+ [11] top-level scope
+    @ ~/book-lowdepth-gs/模拟案例_SimGBS/extra/run_simgbs_extra.jl:78
+in expression starting at /Users/jkan0113/book-lowdepth-gs/模拟案例_SimGBS/extra/run_simgbs_extra.jl:72
+INFO: Using chromsome [1, 2, 3] in the simulation!
+CHROMOSOME 1: 119769 GBS fragments are generated through virtual digestion using ApeKI.
+CHROMOSOME 1: Estimated chromosome length equals to 42.628823 Mb.
+CHROMOSOME 1: Subsetting chromosome is not required. Keeping all 119769 available GBS fragments.
+CHROMOSOME 2: 95658 GBS fragments are generated through virtual digestion using ApeKI.
+CHROMOSOME 2: Estimated chromosome length equals to 44.86312 Mb.
+CHROMOSOME 2: Subsetting chromosome is not required. Keeping all 95658 available GBS fragments.
+CHROMOSOME 3: 88979 GBS fragments are generated through virtual digestion using ApeKI.
+CHROMOSOME 3: Estimated chromosome length equals to 45.041622 Mb.
+CHROMOSOME 3: Subsetting chromosome is not required. Keeping all 88979 available GBS fragments.
+INFO: 69008 out of 304406 GBS fragments are selected after size-selection with lower and upper thresholds equals to [65, 195].
+INFO: Expected sequencing coverage based on 69008 selected GBS fragments is approximately 6.48%.
+CHANGING POP SIZE GEN 10: Done!
+CHANGING POP SIZE GEN 20: Done!
+CONSTANT POP SIZE GEN 10: Done
+CONSTANT POP SIZE GEN 20: Done
+CONSTANT POP SIZE GEN 30: Done
+CONSTANT POP SIZE GEN 40: Done
+INFO: Collecting 500 individual at Gen 50
+INFO: Simulating from the given pedigree file: out/sim.ped.
+INFO: Sampling 2720 Individuals from the specified pedigree.
+INFO: A total of 300 QTLs are sampled randomly across 3 chromosome(s).
+CHROMOSOME 1: 81753 SNPs sampled with average SNP density = 0.001 (window size = 1000000 bp).
+CHROMOSOME 2: 86344 SNPs sampled with average SNP density = 0.001 (window size = 1000000 bp).
+CHROMOSOME 3: 85957 SNPs sampled with average SNP density = 0.001 (window size = 1000000 bp).
+CHR 1: 7008 SNPs on 6252 GBS fragments
+CHR 2: 5018 SNPs on 4410 GBS fragments
+CHR 3: 4191 SNPs on 3686 GBS fragments
+CHROMOSOME 1: Filling haplotypes!
+CHROMOSOME 1: DONE!
+CHROMOSOME 2: Filling haplotypes!
+CHROMOSOME 2: DONE!
+CHROMOSOME 3: Filling haplotypes!
+CHROMOSOME 3: DONE!
+INFO: N=2720, SNP=16217, fragments=14348
+depth 0.5 rep 1: mean 0.524, call rate 0.061
+depth 0.5 rep 2: mean 0.511, call rate 0.061
+depth 1.0 rep 1: mean 1.038, call rate 0.126
+depth 1.0 rep 2: mean 1.038, call rate 0.126
+depth 2.0 rep 1: mean 2.097, call rate 0.244
+depth 2.0 rep 2: mean 2.054, call rate 0.242
+depth 4.0 rep 1: mean 4.105, call rate 0.429
+depth 4.0 rep 2: mean 4.105, call rate 0.43
+depth 8.0 rep 1: mean 8.31, call rate 0.676
+depth 8.0 rep 2: mean 8.24, call rate 0.676
+depth 16.0 rep 1: mean 16.556, call rate 0.89
+depth 16.0 rep 2: mean 16.56, call rate 0.889
+SimGBS failed

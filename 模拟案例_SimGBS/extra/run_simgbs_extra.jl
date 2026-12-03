@@ -68,14 +68,27 @@ writedlm(joinpath(OUT, "frags.txt"), [GF.chr[fragSNP] GF.pos[fragSNP] GF.len[fra
 writedlm(joinpath(OUT, "dims.txt"), [N sum(numSNP) length(fragSNP) totalQTL])
 println("INFO: N=$N, SNP=$(sum(numSNP)), fragments=$(length(fragSNP))")
 
+# 0.1× 时 Gamma(meanDepth/11, 11) 会抽到恰好为 0 的片段期望深度，SimGBS 0.1.8 的 NegativeBinomial(0, 0.5) 因 r = 0 报错。
+# 这里在 SimGBS 模块内逐字复制 sampleReadDepth，仅把该行改为“期望深度为 0 则读段数为 0”（r → 0 时负二项分布退化为 0 点分布，数学上等价）。
+# 原六个深度不含 0 值（否则原脚本即报错），因此改动只影响新增深度。
+let src = read(joinpath(pkgdir(SimGBS), "src", "gbs.jl"), String)
+    i0 = findfirst("function sampleReadDepth(", src)[1]
+    i1 = findnext("\n    depthMat\nend", src, i0)[end]
+    f = replace(src[i0:i1], "function sampleReadDepth(" => "function sampleReadDepthSafe(",
+        "rand(NegativeBinomial(depthRaw[i, j], 0.5))" => "(depthRaw[i, j] > 0 ? rand(NegativeBinomial(depthRaw[i, j], 0.5)) : 0)")
+    occursin("sampleReadDepthSafe", f) && occursin("depthRaw[i, j] > 0", f) || error("patch failed")
+    Core.eval(SimGBS, Meta.parse(f))
+end
+
 # ---------- Step 4: 各测序深度下的 GBS 读段深度（SimGBS 经验深度模型，每泳道 192 样本）
-for (k, d) in enumerate([0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 0.1, 0.25])   # 追加 0.1×、0.25×（k=7、8），前六个深度的种子与原脚本相同
+for (k, d) in enumerate([0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 0.1, 0.25])
+    k <= 6 && isfile(joinpath(OUT, "depth_$(d)_rep2.u16")) && continue   # 原六个深度已生成（每个深度单独设种子，跳过不影响其余）   # 追加 0.1×、0.25×（k=7、8），前六个深度的种子与原脚本相同
     for rep in 1:2
         Random.seed!(1000 * k + rep)
         D = Array{UInt16}(undef, N, length(fragSNP))
         for lane in 1:ceil(Int, N / 192)
             idx = (192*(lane-1)+1):min(192*lane, N)
-            D[idx, :] = UInt16.(min.(SimGBS.sampleReadDepth(length(fragSNP), length(idx), d), 65535))
+            D[idx, :] = UInt16.(min.((k <= 6 ? SimGBS.sampleReadDepth : SimGBS.sampleReadDepthSafe)(length(fragSNP), length(idx), d), 65535))
         end
         write(joinpath(OUT, "depth_$(d)_rep$(rep).u16"), Matrix(D'))
         println("depth $d rep $rep: mean $(round(mean(D), digits=3)), call rate $(round(mean(D .> 0), digits=3))")
