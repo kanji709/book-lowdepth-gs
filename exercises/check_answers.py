@@ -1,5 +1,5 @@
 """习题参考答案中全部数值的计算与核对。python3 exercises/check_answers.py [章号 ...]
-习题与答案.md 中的数字必须与本脚本输出一致。只用 模拟案例_SimGBS/results.json 与闭式公式。"""
+习题与答案.md 中的数字必须与本脚本输出一致。只用 模拟案例_SimGBS/results.json、extra/results_extra.json（5.10）与闭式公式。"""
 import json, math, os, sys
 import numpy as np
 
@@ -115,6 +115,11 @@ def ch5():
     b = res['budget']
     print('5.9 budget acc:', [(x['depth'], x['n_train'], round(x['acc'], 3), round(x['acc_sd'], 3)) for x in b])
     print(f"   best-worst={b[0]['acc'] - b[-1]['acc']:.3f}  0.5x-1x={b[0]['acc'] - b[1]['acc']:.4f} sd(0.5x)={b[0]['acc_sd']:.3f} sd(1x)={b[1]['acc_sd']:.3f}")
+    ex = json.load(open(os.path.join(HERE, '..', '模拟案例_SimGBS', 'extra', 'results_extra.json')))
+    for d in (0.1, 0.25):
+        r2 = np.mean([x['r2'] for x in ex['imp'] if float(x['depth']) == d and x['method'] == 'LD填充'])
+        bb = next(x for x in ex['budget'] if float(x['depth']) == d)
+        print(f"5.10 (补充模拟 results_extra.json) {d}x: hmm r2={r2:.3f} n_train={bb['n_train']} acc={bb['acc']:.3f}±{bb['acc_sd']:.3f}")
 
 
 def ch1():
