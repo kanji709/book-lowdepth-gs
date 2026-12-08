@@ -41,7 +41,7 @@ SYM = [
     ('k_ij, a_ij', '个体 i 位点 j 的总读段数、替代等位基因读段数', 'a_ij 亦为加性关系矩阵元素'),
     ('θ', '填充 HMM 的状态切换强度参数', '书中亦用于其他模型参数'),
     ('C(d), C₀, α', '相对成本模型 C(d) = C₀ + αd', 'α 亦为平均效应'),
-    ('N_e, M_e', '有效群体规模、有效独立染色体片段数', ''),
+    ('N_e, M_e', '有效群体大小、有效独立染色体片段数', ''),
 ]
 ABBR = [
     ('缩写', '英文全称', '中文'),
@@ -178,7 +178,7 @@ TERMS = [
     ('遗传力', 'heritability', 'yi chuan li'),
     ('隐马尔可夫模型', 'hidden Markov model', 'yin ma er ke fu mo xing'),
     ('硬判基因型', 'hard-called genotype', 'ying pan ji yin xing', ['硬判']),
-    ('有效群体规模', 'effective population size', 'you xiao qun ti gui mo', ['有效群体大小', '有效群体规模']),
+    ('有效群体大小', 'effective population size', 'you xiao qun ti da xiao', ['有效群体大小', '有效群体规模']),
     ('育种值', 'breeding value', 'yu zhong zhi'),
     ('预测能力', 'predictive ability', 'yu ce neng li'),
     ('预测误差方差', 'prediction error variance', 'yu ce wu cha fang cha'),
