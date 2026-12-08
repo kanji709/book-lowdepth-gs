@@ -29,6 +29,7 @@ for p in d.paragraphs:
             t.text = rx.sub(rep, t.text)
         if t.text != o:
             n += 1
+            print('  ', repr(o[:80]), '->', repr(t.text[:80]))
 print('改动 w:t 数:', n)
 if len(sys.argv) > 1 and sys.argv[1] == 'apply':
     d.save(tmp)
