@@ -226,7 +226,8 @@ src = [('化学反应', 'GC 偏倚、扩增效率'), ('文库构建', '酶切位
 bs = []
 for i, (a_, b_) in enumerate(src):
     bs.append(box(ax, 1, 24 - i * 7, 20, 5.5, f'{a_}\n{b_}', F1, fs=8))
-mid = box(ax, 27, 12, 14, 8, '观测指示矩阵\n$O_{ij}$\n非随机缺失', F3, fs=8.5, bold=True)
+# 2026-12-10：原标“非随机缺失”（书中即 MNAR），而这些来源都是可观测因素，按段 500 属 MAR，改为“系统性缺失（非 MCAR）”
+mid = box(ax, 27, 11.5, 14, 9, '观测指示矩阵\n$O_{ij}$\n系统性缺失\n（非 MCAR）', F3, fs=8, bold=True)
 for b in bs: arr(ax, R(b), L(mid), style='-|>', lw=0.8)
 eff = [('等位基因频率偏差', 22), ('方差压缩、协方差扭曲', 14), ('填充与预测误差', 6)]
 for t, y in eff:
