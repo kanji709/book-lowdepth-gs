@@ -16,7 +16,7 @@ for r in res['grm']:
         print(f"   {d}×: c = {c:.3f}  对角元均值 = {r['diag_mean']:.3f} (/c = {r['diag_mean'] / c:.2f})  "
               f"回归系数 = {r['off_slope']:.4f} (/c² = {r['off_slope'] / c ** 2:.2f})")
 
-print('4.9 表 4.1 示例数据的三种 GRM（计算函数见 figures/worked_examples.py d2）')
+print('4.9 表 4.3 示例数据的三种 GRM（计算函数见 figures/worked_examples.py d2）')
 sys.path.insert(0, os.path.join(ROOT, 'figures'))
 import worked_examples as w  # noqa: E402
 r = w.d2()

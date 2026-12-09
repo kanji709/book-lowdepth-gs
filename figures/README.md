@@ -31,7 +31,7 @@ New figures added from 2026-12-01: script `figures/make_extra_figs.py`, PNGs in 
 | 图 5.1 GBLUP 流程示意（F11，12-03） | make_extra_figs.py → fig_gblup_flow | media/image24.png（新增） |
 | 图 5.4 GEBV 回归系数（离散度）随深度（F13，12-03） | make_extra_figs.py → fig_gs_slope | media/image25.png（新增） |
 | 图 5.5 每年选择响应 vs r、L（F15，12-03） | make_extra_figs.py → fig_gain_vs_r | media/image26.png（新增） |
-| 图 5.8 验证方案示意（F12，12-03） | make_extra_figs.py → fig_validation_designs | media/image27.png（新增） |
+| 图 5.9 验证方案示意（F12，12-03；12-04 补充模拟插入图 5.8 后顺延） | make_extra_figs.py → fig_validation_designs | media/image27.png（新增） |
 | 图 6.1 成本构成与可负担样本数（F16，12-03） | make_extra_figs.py → fig_cost_structure | media/image28.png（新增） |
 | 图 6.2 分阶段实施路线（F18，12-03） | make_extra_figs.py → fig_roadmap | media/image29.png（新增） |
 | 图 4.5 GRM 收缩 vs c（12-02 时为 4.2） | make_extra_figs.py → fig_grm_shrink | 新增 |
@@ -46,14 +46,14 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 
 | Book location | Function | What it computes |
 |---|---|---|
-| 第四章 表 4.1–4.2 | d2 | 3×4 toy GRM, three ways |
-| 第五章 表 5.4 (选择响应) | d3 | R = i·r·σ_A/L |
+| 第四章 表 4.2–4.3 | d2 | 3×4 toy GRM, three ways |
+| 第五章 表 5.5 (选择响应) | d3 | R = i·r·σ_A/L |
 | 附录二.1 | b1 | single-locus mean, α, breeding values, σ²_A, σ²_D |
 | 附录二.3 / 习题 A2.1 | b3 (`amat`) | tabular A matrix, inbreeding |
 | 附录二.4–二.5 / 习题 A2.2 | b4 | animal-model MME, û, reliabilities |
 | 第五章 表 5.1 (W1) | w1 | GBLUP with a 4×4 example G, GEBV of unphenotyped animal |
 | 第三章 表 3.1 (W3) | w3 | D, r², D′ from a 2×2 haplotype table |
-| 第四章 表 4.4 (W4), 第五章 表 5.3 (W2) | (inline, results.json) | see 修改日志.md for the one-liners |
+| 第四章 表 4.5 (W4), 第五章 表 5.4 (W2) | (inline, results.json) | see 修改日志.md for the one-liners |
 
 | Appendix figures (附图, no chapter renumbering) | Source | Media |
 |---|---|---|
@@ -80,3 +80,5 @@ Worked examples (`figures/worked_examples.py`, numbers printed by `python3 figur
 - `make_extra_figs.py` 新增 `fig_extra_budget`、`fig_extra_gs`、`fig_extra_theta`，数据为 results.json + `模拟案例_SimGBS/extra/results_extra.json`。
 - 插入书稿：图 5.8 = fig_extra_budget（media/image31.png），图 3.9 = fig_extra_theta（media/image32.png）；fig_extra_gs 只在报告中使用（正文只写一句）。原图 5.8（验证方案）顺延为图 5.9。
 - `data_table_5_6_extra.json`：表 5.6 的数据（addtable.py 输入）；`x4_ch3.txt`、`x4_app1.txt`：第三章、附录一插入段落的源文本（addsection.py 输入）。
+
+- 2026-12-10：上面两张表中的图表号已按现稿更正（验证方案示意为图 5.9；算例表号 d2 → 表 4.2–4.3、d3 → 表 5.5、W4 → 表 4.5、W2 → 表 5.4）；fig_roadmap（图 6.2）与 fig_hwe（附图 2-5）图内交叉引用已改为现编号并重绘。
