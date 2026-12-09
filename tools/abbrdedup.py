@@ -13,7 +13,7 @@ GLOSS = '--gloss' in sys.argv
 if GLOSS:
     PAT = re.compile(r'(?<=[\u4e00-\u9fff])（(([A-Za-z][A-Za-z\- ]{3,50})）)')
 CH = re.compile(r'^\s*第[一二三四五六]章\s')
-HEADS = (48, 383, 828, 1013, 1190, 1543)  # 各章标题段（段号变动时须更新）
+HEADS = (48, 383, 828, 1013, 1190, 1550)  # 各章标题段（段号变动时须更新）
 tmp = os.path.join(tempfile.gettempdir(), 'work_abbr.docx')
 pack('manuscript', tmp)
 d = docx.Document(tmp)
