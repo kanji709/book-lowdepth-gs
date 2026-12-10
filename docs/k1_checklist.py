@@ -102,7 +102,8 @@ def items(rows):
     for i, (lab, num, t, tab, chap, sec) in enumerate(rows):
         for m in MARK.finditer(t):
             note = m.group(0)
-            mm = re.search(r"公式勘误建议 (M-\d+(?:[、，,]\s*M-\d+)*)", note)
+            # 两种写法：“公式勘误建议 M-n”与“见 docs/公式勘误建议.md M-n”（如段 922 的 M-19）
+            mm = re.search(r"公式勘误建议(?:\.md)? (M-\d+(?:[、，,]\s*M-\d+)*)", note)
             pre = t[:m.start()]
             pre = MARK.sub("", pre).replace(DRAFT, "")
             ctx = pre[-40:] if pre.strip() else MARK.sub("", t[m.end():])[:40]

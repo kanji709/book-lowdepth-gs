@@ -62,7 +62,7 @@ RULES = [
     (None, r"Little 与 Rubin", "C", "补 Little & Rubin 缺失数据专著条目（书中未列），或删去该注"),
     (None, r"Gautier et al\. \(2013", "C", "补 Gautier et al. 2013（Mol Ecol 22:3165，评审给出）条目"),
     (None, r"SimGBS 0\.1\.8 的酶切实现", "B", "对照 SimGBS 源码确认是否模拟酶切位点多态；不含则保留段末说明"),
-    (None, r"上式记号请据此改写", "B", "按段内说明改写贝叶斯 GRM 公式（E[ZZ′|D]/k），可补为公式勘误 M-19"),
+    (None, r"上式记号请据此改写", "B", "按段内说明改写贝叶斯 GRM 公式（E[ZZ′|D]/k），可在 docs/公式勘误建议.md 另立一条（M-19 已用于第三章段 922 的 INFO 式）"),
     (None, r"KGD 软件文档补写", "C", "对照 Dodds et al. 2015 与 KGD 文档补写原方法的对角元调整、错误参数与过滤规则"),
     (None, r"INFO、DR2", "C", "按 Beagle/IMPUTE/GLIMPSE 文档核对 INFO 类指标与剂量 r² 的对应关系"),
     (None, r"UPG 与 metafounder", "C", "补 UPG 与 metafounder（Legarra 等）文献，或删去该注"),
